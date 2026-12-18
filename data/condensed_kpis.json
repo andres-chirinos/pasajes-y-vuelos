@@ -1,10 +1,10 @@
 {
-  "generado_el": "2026-12-17 13:48:27",
-  "total_historico_pasajes": 421,
-  "total_historico_fids": 103,
-  "total_pasajes_activos": 421,
-  "total_fids_activos": 103,
-  "total_rutas_unicas": 57,
+  "generado_el": "2026-12-18 00:19:25",
+  "total_historico_pasajes": 454,
+  "total_historico_fids": 201,
+  "total_pasajes_activos": 454,
+  "total_fids_activos": 201,
+  "total_rutas_unicas": 60,
   "total_empresas": 10,
-  "precio_promedio_general": 419.1
+  "precio_promedio_general": 554.6
 }
