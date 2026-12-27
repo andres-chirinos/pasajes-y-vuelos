@@ -1,0 +1,36 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "missingValues": [""],
+  "primaryKey": "codigo",
+  "fields": [
+    {
+      "name": "codigo",
+      "type": "string",
+      "description": "Código canónico del modo de transporte (AEREO o TERRESTRE).",
+      "constraints": { "required": true, "enum": ["AEREO", "TERRESTRE"] }
+    },
+    {
+      "name": "nombre",
+      "type": "string",
+      "description": "Etiqueta legible en español del modo de transporte.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "descripcion",
+      "type": "string",
+      "description": "Definición operativa del modo de transporte en el ámbito del paquete.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "valid_from",
+      "type": "string",
+      "description": "Inicio de vigencia ISO YYYY-MM-DD.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "valid_to",
+      "type": "string",
+      "description": "Fin exclusivo de vigencia; vacío indica vigencia abierta."
+    }
+  ]
+}

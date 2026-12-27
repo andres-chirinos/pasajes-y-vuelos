@@ -1,71 +1,106 @@
-name: ETL Kaggle & Publish Dashboard
+name: ETL, ODKN & Kaggle Pipeline
 
 on:
-  workflow_dispatch:
   schedule:
-    - cron: "0 0,12 * * *"
-  push:
-    branches:
-      - main
-      - public
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: pipeline-etl
   cancel-in-progress: false
 
 jobs:
-  ejecutar:
+  etl:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
-      - name: Checkout del repositorio
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Configurar Python
-        uses: actions/setup-python@v5
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
         with:
-          python-version: "3.12"
+          enable-cache: true
 
-      - name: Configurar Quarto
-        uses: quarto-dev/quarto-actions/setup@v2
+      - name: Install Python dependencies
+        run: uv sync --frozen --no-dev
 
-      - name: Instalar dependencias
+      - name: Run ETL, reconcile, and ODKN sync
+        run: uv run --no-sync python -m pasajes_y_vuelos pipeline --merge-existing --skip-kaggle
+
+      - name: Validate ODKN bundle (Gates 2, 2b, 3, and 5)
+        shell: bash
         run: |
-          python -m pip install --upgrade pip
-          pip install -r scripts/requirements.txt
+          set -euo pipefail
 
-      - name: Extracción de datos
+          OUT_VALIDATE=$(uv run --no-sync odkn validate knowledge --check-crosswalk --strict --json)
+          echo "$OUT_VALIDATE"
+          test "$OUT_VALIDATE" = "[]"
+
+          OUT_CROSSWALK=$(uv run --no-sync odkn check-crosswalk knowledge --strict --json)
+          echo "$OUT_CROSSWALK"
+          test "$OUT_CROSSWALK" = "[]"
+
+          uv run --no-sync odkn schema-index knowledge --check
+
+          uv run --no-sync odkn pack knowledge -o "$RUNNER_TEMP/pasajes-y-vuelos-knowledge.tar.gz"
+          uv run --no-sync odkn verify "$RUNNER_TEMP/pasajes-y-vuelos-knowledge.tar.gz" --all --min-trust discovery --json
+
+      - name: Validate OKF v0.3 strict conformance (Gate 1)
+        shell: bash
         run: |
-          mkdir -p data
-          python scripts/fetch_fids_naabol.py --format csv,parquet --data-dir data
-          python scripts/fetch_pasajes.py --format csv,parquet --data-dir data
+          set -euo pipefail
 
-      - name: Condensar datos para Dashboard
-        run: |
-          python scripts/condense_data.py
+          curl -fsSL \
+            "https://raw.githubusercontent.com/andres-chirinos/odkn/a63cb2eff6d21aaf8b63097cb68f103c9e1c7167/skills/okf-generate/scripts/validate.py" \
+            -o "$RUNNER_TEMP/validate.py"
+          echo "7f92df7d6a2118a5b7e5c388aa97de48f6ad31b942abc9e2fc7d344830661f49  $RUNNER_TEMP/validate.py" | sha256sum -c -
+          uv run --no-sync python "$RUNNER_TEMP/validate.py" --strict knowledge
 
-      - name: Subida a Kaggle
-        if: env.KAGGLE_API_TOKEN != ''
+      - name: Check Kaggle credentials availability
+        id: kaggle_auth
+        shell: bash
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
         run: |
-          python scripts/upload_kaggle.py \
-            --input-dir data \
-            --kaggle-id sociest/transporte \
-            --version-message "Automatic Upload $(date -u +%Y-%m-%d)"
+          set -euo pipefail
+          if [ -n "${KAGGLE_API_TOKEN:-}" ] || { [ -n "${KAGGLE_USERNAME:-}" ] && [ -n "${KAGGLE_KEY:-}" ]; } || [[ "${KAGGLE_KEY:-}" == KGAT_* ]]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
 
-      - name: Compilar Dashboard Quarto
-        run: |
-          quarto render
-
-      - name: Publicar Dashboard en GitHub Pages
-        uses: quarto-dev/quarto-actions/publish@v2
-        with:
-          target: gh-pages
+      - name: Upload curated dataset to Kaggle
+        if: steps.kaggle_auth.outputs.enabled == 'true'
+        shell: bash
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          set -euo pipefail
+          uv run --no-sync python -m pasajes_y_vuelos upload-kaggle \
+            --input-dir data/processed \
+            --kaggle-id sociest/transporte \
+            --version-message "Actualización automática $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+      - name: Commit and push curated data and ODKN updates
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/processed knowledge
+          if git diff --quiet --cached; then
+            echo "Sin cambios en data/processed ni knowledge."
+          else
+            git commit -m "chore(data): actualizar datos y paquete ODKN ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+            git push
+          fi

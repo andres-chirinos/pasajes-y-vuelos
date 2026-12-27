@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-27T04:10:16Z",
+  "concept_id": "datasets/bandas_tarifarias_terrestres",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 2099,
+        "profiled_at": "2026-12-27T04:10:16Z",
+        "row_count": 30
+      },
+      "target_ref": "datasets/data/bandas_tarifarias_terrestres.csv",
+      "target_sha256": "a23669ef24833595c8841efa703c665d25cb52c7d42b6b805c381597d71ff953"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

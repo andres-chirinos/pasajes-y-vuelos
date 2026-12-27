@@ -1,0 +1,355 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Resumen"
+  eyebrow="Transporte interdepartamental en Bolivia"
+  subtitle="Panorama nacional de frecuencias observadas, tarifas publicadas y operación aeroportuaria directa."
+  active="resumen"
+>
+  <section class="kpi-strip" aria-label="Indicadores principales">
+    <div class="kpi-cell">
+      <p class="kpi-label">Frecuencias observadas</p>
+      <p class="kpi-value" id="kpi-frecuencias">—</p>
+      <p class="kpi-note" id="kpi-frecuencias-note">Aéreas y terrestres</p>
+    </div>
+    <div class="kpi-cell">
+      <p class="kpi-label">Rutas activas</p>
+      <p class="kpi-value" id="kpi-rutas">—</p>
+      <p class="kpi-note" id="kpi-rutas-note">Enlaces directos observados</p>
+    </div>
+    <div class="kpi-cell">
+      <p class="kpi-label">Mediana aérea</p>
+      <p class="kpi-value kpi-value--accent" id="kpi-mediana-aerea">—</p>
+      <p class="kpi-note" id="kpi-mediana-aerea-note">Vuelos directos y con escala</p>
+    </div>
+    <div class="kpi-cell">
+      <p class="kpi-label">Mediana terrestre</p>
+      <p class="kpi-value kpi-value--ochre" id="kpi-mediana-terrestre">—</p>
+      <p class="kpi-note" id="kpi-mediana-terrestre-note">Ofertas con tarifa publicada</p>
+    </div>
+    <div class="kpi-cell">
+      <p class="kpi-label">Puntualidad aérea</p>
+      <p class="kpi-value kpi-value--accent" id="kpi-puntualidad">—</p>
+      <p class="kpi-note" id="kpi-puntualidad-note">Sobre operaciones informadas</p>
+    </div>
+    <div class="kpi-cell">
+      <p class="kpi-label">Cobertura</p>
+      <p class="kpi-value" id="kpi-cobertura">—</p>
+      <p class="kpi-note" id="kpi-cobertura-note">Operadores y departamentos</p>
+    </div>
+  </section>
+
+  <div class="grid-12">
+    <section class="card span-8">
+      <div class="card-head">
+        <div class="card-head-text">
+          <h2>Corredores</h2>
+          <p class="card-desc">
+            Distribución de frecuencias observadas según corredor nacional y modo de transporte.
+          </p>
+        </div>
+        <div class="legend-item" style="gap: 0.9rem; font-size: 0.75rem; color: var(--ink-muted);">
+          <span class="legend-item"><span class="legend-swatch legend-swatch--air"></span>Aéreo</span>
+          <span class="legend-item"><span class="legend-swatch legend-swatch--bus"></span>Terrestre</span>
+        </div>
+      </div>
+      <figure class="chart-figure">
+        <div id="corridors-chart" class="chart-host"></div>
+        <figcaption class="chart-caption" id="resumen-periodo-caption">
+          Corte de oferta publicada y tableros aeroportuarios de Bolivia.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="card span-4">
+      <div class="card-head">
+        <div class="card-head-text">
+          <h2>Modos</h2>
+          <p class="card-desc">Reparto modal y tarifa mediana directamente observada.</p>
+        </div>
+      </div>
+      <ul id="modos-list" class="detail-list"></ul>
+    </section>
+
+    <section class="card span-6">
+      <div class="card-head">
+        <div class="card-head-text">
+          <h2 id="rutas-heading">Rutas</h2>
+          <p class="card-desc">Principales enlaces dirigidos ordenados por frecuencias observadas.</p>
+        </div>
+      </div>
+      <div tabindex="0" role="region" aria-labelledby="rutas-heading" class="table-wrapper">
+        <table id="top-rutas-table" class="editorial-table table-stack">
+          <caption>Rutas con mayor oferta publicada en el período observado.</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-type="text">
+                <button type="button" commandfor="top-rutas-table" command="--sort" aria-description="Ordenable">
+                  <span>Ruta</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" data-type="text">
+                <button type="button" commandfor="top-rutas-table" command="--sort" aria-description="Ordenable">
+                  <span>Modo</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" data-type="text">
+                <button type="button" commandfor="top-rutas-table" command="--sort" aria-description="Ordenable">
+                  <span>Corredor</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" class="num" data-type="number">
+                <button type="button" commandfor="top-rutas-table" command="--sort" aria-description="Ordenable">
+                  <span>Frecuencias</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" class="num" data-type="number">
+                <button type="button" commandfor="top-rutas-table" command="--sort" aria-description="Ordenable">
+                  <span>Mediana</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="top-rutas-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card span-6">
+      <div class="card-head">
+        <div class="card-head-text">
+          <h2 id="operadores-heading">Operadores</h2>
+          <p class="card-desc">Empresas aéreas y terrestres con frecuencias activas en el corte.</p>
+        </div>
+      </div>
+      <div tabindex="0" role="region" aria-labelledby="operadores-heading" class="table-wrapper">
+        <table id="top-operadores-table" class="editorial-table table-stack">
+          <caption>Operadores ordenados por volumen de frecuencias observadas.</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-type="text">
+                <button type="button" commandfor="top-operadores-table" command="--sort" aria-description="Ordenable">
+                  <span>Operador</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" data-type="text">
+                <button type="button" commandfor="top-operadores-table" command="--sort" aria-description="Ordenable">
+                  <span>Modo</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" class="num" data-type="number">
+                <button type="button" commandfor="top-operadores-table" command="--sort" aria-description="Ordenable">
+                  <span>Frecuencias</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" class="num" data-type="number">
+                <button type="button" commandfor="top-operadores-table" command="--sort" aria-description="Ordenable">
+                  <span>Rutas</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="top-operadores-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    import { renderCorridorsChart } from "../lib/charts.js";
+    import { fetchJson, fmtBob, fmtInt, fmtPct, initSortableTable } from "../lib/ui.js";
+
+    async function init() {
+      initSortableTable(document.getElementById("top-rutas-table"));
+      initSortableTable(document.getElementById("top-operadores-table"));
+
+      const data = await fetchJson("data/resumen.json");
+      const k = data.kpis;
+
+      const setText = (id: string, value: string) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+      };
+
+      setText("kpi-frecuencias", fmtInt(k.frecuencias_totales));
+      setText(
+        "kpi-frecuencias-note",
+        `${fmtInt(k.frecuencias_aereas)} aéreas · ${fmtInt(k.frecuencias_terrestres)} terrestres`
+      );
+      setText("kpi-rutas", fmtInt(k.rutas_activas));
+      setText(
+        "kpi-rutas-note",
+        `${fmtInt(k.rutas_aereas)} aéreas · ${fmtInt(k.rutas_terrestres)} terrestres`
+      );
+      setText("kpi-mediana-aerea", fmtBob(k.tarifa_mediana_aerea_bob));
+      setText(
+        "kpi-mediana-aerea-note",
+        `Directos: ${fmtBob(k.tarifa_mediana_aerea_directa_bob)}`
+      );
+      setText("kpi-mediana-terrestre", fmtBob(k.tarifa_mediana_terrestre_bob));
+      const busPriced = k.frecuencias_terrestres_con_tarifa ?? k.frecuencias_con_tarifa;
+      const busUnpriced = k.frecuencias_terrestres_sin_tarifa ?? k.frecuencias_sin_tarifa;
+      setText(
+        "kpi-mediana-terrestre-note",
+        `${fmtInt(busPriced)} con tarifa · ${fmtInt(busUnpriced)} sin tarifa`
+      );
+      setText("kpi-puntualidad", k.puntualidad_pct != null ? fmtPct(k.puntualidad_pct) : "—");
+      setText(
+        "kpi-puntualidad-note",
+        `${fmtInt(k.operaciones_fids_con_estado)} de ${fmtInt(k.operaciones_fids_totales)} operaciones con estado`
+      );
+      setText("kpi-cobertura", `${fmtInt(k.departamentos_activos)} / ${fmtInt(k.departamentos_totales)}`);
+      setText(
+        "kpi-cobertura-note",
+        `${fmtInt(k.operadores_activos)} operadores (${fmtInt(k.operadores_aereos)} aéreos, ${fmtInt(k.operadores_terrestres)} terrestres)`
+      );
+
+      if (data.periodo_salidas?.inicio && data.periodo_salidas?.fin) {
+        setText(
+          "resumen-periodo-caption",
+          `Salidas observadas entre ${data.periodo_salidas.inicio} y ${data.periodo_salidas.fin} · Actualización ${data.actualizacion || "reciente"}.`
+        );
+      }
+
+      const chartHost = document.getElementById("corridors-chart");
+      if (chartHost && Array.isArray(data.corredores)) {
+        renderCorridorsChart(chartHost, data.corredores);
+      }
+
+      const modosList = document.getElementById("modos-list");
+      if (modosList) {
+        modosList.replaceChildren();
+        for (const m of data.modos || []) {
+          const item = document.createElement("li");
+          item.className = "detail-box";
+
+          const head = document.createElement("div");
+          head.style.display = "flex";
+          head.style.justifyContent = "space-between";
+          head.style.alignItems = "baseline";
+          head.style.marginBlockEnd = "0.45rem";
+
+          const badge = document.createElement("span");
+          badge.className = m.modo === "aereo" ? "pill pill--accent" : "pill pill--ochre";
+          badge.textContent = m.etiqueta;
+
+          const share = document.createElement("strong");
+          share.textContent = fmtPct(m.participacion_pct);
+
+          head.append(badge, share);
+
+          const track = document.createElement("div");
+          track.className = "inline-bar-track";
+          track.style.inlineSize = "100%";
+          track.style.marginBlockEnd = "0.55rem";
+          const fill = document.createElement("span");
+          fill.className = m.modo === "aereo" ? "inline-bar-fill" : "inline-bar-fill inline-bar-fill--ochre";
+          fill.style.inlineSize = `${Math.max(2, Math.min(100, m.participacion_pct))}%`;
+          track.append(fill);
+
+          const meta = document.createElement("p");
+          meta.className = "card-meta";
+          meta.style.margin = "0";
+          meta.textContent = `${fmtInt(m.frecuencias)} frecuencias · Mediana ${fmtBob(
+            m.tarifa_mediana_bob
+          )} · ${fmtInt(m.operadores)} operadores`;
+
+          item.append(head, track, meta);
+          modosList.append(item);
+        }
+      }
+
+      // Top routes table
+      const rutasBody = document.getElementById("top-rutas-body");
+      const maxRouteFreq = Math.max(1, ...(data.top_rutas || []).map((r: any) => r.frecuencias));
+      if (rutasBody) {
+        rutasBody.replaceChildren();
+        for (const r of data.top_rutas || []) {
+          const tr = document.createElement("tr");
+
+          const th = document.createElement("th");
+          th.scope = "row";
+          th.textContent = r.ruta;
+
+          const tdModo = document.createElement("td");
+          tdModo.dataset.label = "Modo";
+          tdModo.dataset.value = r.modo;
+          const pill = document.createElement("span");
+          pill.className = r.modo === "Aéreo" ? "pill pill--accent" : "pill pill--ochre";
+          pill.textContent = r.modo;
+          tdModo.append(pill);
+
+          const tdCorr = document.createElement("td");
+          tdCorr.dataset.label = "Corredor";
+          tdCorr.textContent = r.corredor;
+
+          const tdFreq = document.createElement("td");
+          tdFreq.className = "num";
+          tdFreq.dataset.label = "Frecuencias";
+          tdFreq.dataset.value = String(r.frecuencias);
+          const barWrap = document.createElement("span");
+          barWrap.className = "inline-bar-cell";
+          const barTrack = document.createElement("span");
+          barTrack.className = "inline-bar-track";
+          const barFill = document.createElement("span");
+          barFill.className = r.modo === "Aéreo" ? "inline-bar-fill" : "inline-bar-fill inline-bar-fill--ochre";
+          barFill.style.inlineSize = `${Math.round((r.frecuencias / maxRouteFreq) * 100)}%`;
+          barTrack.append(barFill);
+          const numSpan = document.createElement("span");
+          numSpan.textContent = fmtInt(r.frecuencias);
+          barWrap.append(barTrack, numSpan);
+          tdFreq.append(barWrap);
+
+          const tdMed = document.createElement("td");
+          tdMed.className = "num";
+          tdMed.dataset.label = "Mediana";
+          tdMed.dataset.value = r.tarifa_mediana_bob != null ? String(r.tarifa_mediana_bob) : "";
+          tdMed.textContent = fmtBob(r.tarifa_mediana_bob);
+
+          tr.append(th, tdModo, tdCorr, tdFreq, tdMed);
+          rutasBody.append(tr);
+        }
+      }
+
+      // Top operators table
+      const opBody = document.getElementById("top-operadores-body");
+      if (opBody) {
+        opBody.replaceChildren();
+        for (const op of data.top_operadores || []) {
+          const tr = document.createElement("tr");
+
+          const th = document.createElement("th");
+          th.scope = "row";
+          th.textContent = op.operador;
+
+          const tdModo = document.createElement("td");
+          tdModo.dataset.label = "Modo";
+          tdModo.dataset.value = op.modo;
+          const pill = document.createElement("span");
+          pill.className = op.modo === "Aéreo" ? "pill pill--accent" : "pill pill--ochre";
+          pill.textContent = op.modo;
+          tdModo.append(pill);
+
+          const tdFreq = document.createElement("td");
+          tdFreq.className = "num";
+          tdFreq.dataset.label = "Frecuencias";
+          tdFreq.dataset.value = String(op.frecuencias);
+          tdFreq.textContent = fmtInt(op.frecuencias);
+
+          const tdRutas = document.createElement("td");
+          tdRutas.className = "num";
+          tdRutas.dataset.label = "Rutas";
+          tdRutas.dataset.value = String(op.rutas);
+          tdRutas.textContent = fmtInt(op.rutas);
+
+          tr.append(th, tdModo, tdFreq, tdRutas);
+          opBody.append(tr);
+        }
+      }
+    }
+
+    init();
+  </script>
+</BaseLayout>

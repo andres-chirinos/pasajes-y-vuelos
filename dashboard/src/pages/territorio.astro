@@ -1,0 +1,317 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Territorio"
+  eyebrow="Cobertura departamental y red nacional"
+  subtitle="Conectividad aérea y terrestre en los nueve departamentos de Bolivia, nodos activos y flujos observados."
+  active="territorio"
+>
+  <section class="kpi-strip" aria-label="Indicadores territoriales">
+    <div class="kpi-cell">
+      <p class="kpi-label">Departamentos</p>
+      <p class="kpi-value" id="terr-kpi-depts">—</p>
+      <p class="kpi-note">Cobertura nacional observada</p>
+    </div>
+    <div class="kpi-cell">
+      <p class="kpi-label">Nodos registrados</p>
+      <p class="kpi-value" id="terr-kpi-nodos">—</p>
+      <p class="kpi-note" id="terr-kpi-nodos-note">Aeropuertos y terminales</p>
+    </div>
+    <div class="kpi-cell">
+      <p class="kpi-label">Arcos visibles</p>
+      <p class="kpi-value kpi-value--accent" id="terr-kpi-arcos">—</p>
+      <p class="kpi-note" id="terr-kpi-arcos-note">Enlaces dirigidos activos</p>
+    </div>
+    <div class="kpi-cell">
+      <p class="kpi-label">Frecuencias</p>
+      <p class="kpi-value" id="terr-kpi-freq">—</p>
+      <p class="kpi-note">Según filtro modal seleccionado</p>
+    </div>
+  </section>
+
+  <div class="grid-12">
+    <section class="card span-12">
+      <div class="card-head">
+        <div class="card-head-text">
+          <h2>Mapa</h2>
+          <p class="card-desc">
+            Coropleta departamental y arcos de conectividad entre aeropuertos y terminales. Seleccione un departamento para inspeccionar su detalle.
+          </p>
+        </div>
+        <div id="map-mode-tabs" class="tab-strip" role="tablist" aria-label="Modo de transporte">
+          <button type="button" role="tab" class="tab-btn" data-tab="todos" aria-selected="true" aria-controls="bolivia-map-host">Todos</button>
+          <button type="button" role="tab" class="tab-btn" data-tab="aereo" aria-selected="false" aria-controls="bolivia-map-host">Aéreo</button>
+          <button type="button" role="tab" class="tab-btn" data-tab="terrestre" aria-selected="false" aria-controls="bolivia-map-host">Terrestre</button>
+        </div>
+      </div>
+
+      <div class="map-layout">
+        <div>
+          <figure class="chart-figure">
+            <div id="bolivia-map-host" class="map-canvas"></div>
+            <figcaption class="map-legend">
+              <span class="legend-item">
+                <span class="legend-swatch legend-swatch--air"></span>
+                <span>Arco aéreo (línea continua)</span>
+              </span>
+              <span class="legend-item">
+                <span class="legend-swatch legend-swatch--bus"></span>
+                <span>Arco terrestre (línea segmentada)</span>
+              </span>
+              <span class="legend-item">Círculo: aeropuerto · Cuadrado: terminal</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <aside class="detail-box" aria-live="polite">
+          <h3 id="dept-detail-title">Detalle</h3>
+          <p class="card-desc" id="dept-detail-subtitle" style="margin-block-start: 0.25rem;">
+            Seleccione un departamento en el mapa para consultar sus indicadores observados.
+          </p>
+          <ul id="dept-detail-list" class="detail-list"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <div class="card-head">
+        <div class="card-head-text">
+          <h2 id="dept-table-heading">Departamentos</h2>
+          <p class="card-desc">
+            Frecuencias de salida, tarifas medianas y operación aeroportuaria en los nueve departamentos.
+          </p>
+        </div>
+      </div>
+      <div tabindex="0" role="region" aria-labelledby="dept-table-heading" class="table-wrapper">
+        <table id="dept-table" class="editorial-table table-stack">
+          <caption>Resumen observado por departamento de Bolivia.</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-type="text">
+                <button type="button" commandfor="dept-table" command="--sort" aria-description="Ordenable">
+                  <span>Departamento</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" data-type="text">
+                <button type="button" commandfor="dept-table" command="--sort" aria-description="Ordenable">
+                  <span>Sigla</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" class="num" data-type="number">
+                <button type="button" commandfor="dept-table" command="--sort" aria-description="Ordenable">
+                  <span>Total</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" class="num" data-type="number">
+                <button type="button" commandfor="dept-table" command="--sort" aria-description="Ordenable">
+                  <span>Aéreo</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" class="num" data-type="number">
+                <button type="button" commandfor="dept-table" command="--sort" aria-description="Ordenable">
+                  <span>Terrestre</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" class="num" data-type="number">
+                <button type="button" commandfor="dept-table" command="--sort" aria-description="Ordenable">
+                  <span>Mediana aérea</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" class="num" data-type="number">
+                <button type="button" commandfor="dept-table" command="--sort" aria-description="Ordenable">
+                  <span>Mediana terrestre</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" class="num" data-type="number">
+                <button type="button" commandfor="dept-table" command="--sort" aria-description="Ordenable">
+                  <span>Operadores</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="dept-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    import { renderBoliviaMap } from "../lib/geo.js";
+    import { fetchJson, fmtBob, fmtInt, initSortableTable, initTablist } from "../lib/ui.js";
+
+    async function init() {
+      initSortableTable(document.getElementById("dept-table"));
+
+      const data = await fetchJson("data/territorio.json");
+      let currentMode = "todos";
+      let selectedCode = data.departamentos[2]?.codigo_ine || "03"; // Cochabamba / top dept default
+
+      const topDept = [...data.departamentos].sort((a, b) => b.frecuencias_total - a.frecuencias_total)[0];
+      if (topDept) selectedCode = topDept.codigo_ine;
+
+      const mapHost = document.getElementById("bolivia-map-host");
+      const detailSub = document.getElementById("dept-detail-subtitle");
+      const detailList = document.getElementById("dept-detail-list");
+
+      const setText = (id: string, val: string) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      const airportsCount = data.nodos.filter((n: any) => n.tipo === "aeropuerto").length;
+      const terminalsCount = data.nodos.filter((n: any) => n.tipo === "terminal").length;
+      const activeDepts = data.departamentos.filter(
+        (d: any) => (Number(d.frecuencias_total) || 0) > 0 || (Number(d.frecuencias_destino) || 0) > 0
+      ).length;
+      setText("terr-kpi-depts", `${fmtInt(activeDepts)} / ${fmtInt(data.departamentos.length)}`);
+      setText("terr-kpi-nodos", fmtInt(data.nodos.length));
+      setText("terr-kpi-nodos-note", `${fmtInt(airportsCount)} aeropuertos · ${fmtInt(terminalsCount)} terminales`);
+
+      function renderDetail(code: string) {
+        const dept = data.departamentos.find((d: any) => d.codigo_ine === code);
+        if (!dept || !detailSub || !detailList) return;
+
+        detailSub.textContent = `${dept.departamento} (${dept.sigla}) — Capital: ${dept.capital || dept.departamento}`;
+
+        const rows = [
+          ["Frecuencias de salida", fmtInt(dept.frecuencias_total)],
+          ["Frecuencias aéreas", fmtInt(dept.frecuencias_aereo)],
+          ["Frecuencias terrestres", fmtInt(dept.frecuencias_terrestre)],
+          ["Frecuencias de llegada", fmtInt(dept.frecuencias_destino)],
+          ["Mediana aérea", fmtBob(dept.tarifa_mediana_aerea_bob)],
+          ["Mediana terrestre", fmtBob(dept.tarifa_mediana_terrestre_bob)],
+          ["Operadores activos", fmtInt(dept.operadores)],
+          ["Operaciones en tableros", `${fmtInt(dept.vuelos_fids_totales)} (${fmtInt(dept.vuelos_fids_con_estado)} con estado)`],
+        ];
+
+        detailList.replaceChildren();
+        for (const [k, v] of rows) {
+          const li = document.createElement("li");
+          li.className = "detail-row";
+          const ks = document.createElement("span");
+          ks.className = "detail-key";
+          ks.textContent = k;
+          const vs = document.createElement("span");
+          vs.className = "detail-val";
+          vs.textContent = v;
+          li.append(ks, vs);
+          detailList.append(li);
+        }
+      }
+
+      function redrawMap(restoreFocusCode: string | null = null) {
+        if (!mapHost) return;
+        const { visibleArcsCount } = renderBoliviaMap(mapHost, data, {
+          mode: currentMode,
+          selectedCode,
+          onSelectDept: (code: string, source?: string) => {
+            selectedCode = code;
+            renderDetail(code);
+            redrawMap(source === "keyboard" ? code : null);
+          },
+        });
+        if (restoreFocusCode) {
+          const nextDept = mapHost.querySelector<SVGElement>(`.map-dept[data-code="${restoreFocusCode}"]`);
+          nextDept?.focus();
+        }
+
+        const totalFreq = data.arcos
+          .filter((a: any) => currentMode === "todos" || a.modo === currentMode)
+          .reduce((acc: number, a: any) => acc + a.frecuencias, 0);
+
+        setText("terr-kpi-arcos", fmtInt(visibleArcsCount));
+        setText(
+          "terr-kpi-arcos-note",
+          currentMode === "todos"
+            ? "Aéreos y terrestres combinados"
+            : currentMode === "aereo"
+            ? "Solo conectividad aérea"
+            : "Solo conectividad terrestre"
+        );
+        setText("terr-kpi-freq", fmtInt(totalFreq));
+      }
+
+      // Render 9-department table
+      const tbody = document.getElementById("dept-table-body");
+      if (tbody) {
+        tbody.replaceChildren();
+        for (const d of data.departamentos) {
+          const tr = document.createElement("tr");
+          tr.className = "is-clickable";
+          tr.tabIndex = 0;
+          const selectDeptFromRow = () => {
+            selectedCode = d.codigo_ine;
+            renderDetail(selectedCode);
+            redrawMap();
+          };
+          tr.addEventListener("click", selectDeptFromRow);
+          tr.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              selectDeptFromRow();
+            }
+          });
+
+          const th = document.createElement("th");
+          th.scope = "row";
+          th.textContent = d.departamento;
+
+          const tdSigla = document.createElement("td");
+          tdSigla.dataset.label = "Sigla";
+          tdSigla.textContent = d.sigla;
+
+          const tdTot = document.createElement("td");
+          tdTot.className = "num";
+          tdTot.dataset.label = "Total";
+          tdTot.dataset.value = String(d.frecuencias_total);
+          tdTot.textContent = fmtInt(d.frecuencias_total);
+
+          const tdAir = document.createElement("td");
+          tdAir.className = "num";
+          tdAir.dataset.label = "Aéreo";
+          tdAir.dataset.value = String(d.frecuencias_aereo);
+          tdAir.textContent = fmtInt(d.frecuencias_aereo);
+
+          const tdBus = document.createElement("td");
+          tdBus.className = "num";
+          tdBus.dataset.label = "Terrestre";
+          tdBus.dataset.value = String(d.frecuencias_terrestre);
+          tdBus.textContent = fmtInt(d.frecuencias_terrestre);
+
+          const tdMedAir = document.createElement("td");
+          tdMedAir.className = "num";
+          tdMedAir.dataset.label = "Mediana aérea";
+          tdMedAir.dataset.value = d.tarifa_mediana_aerea_bob != null ? String(d.tarifa_mediana_aerea_bob) : "";
+          tdMedAir.textContent = fmtBob(d.tarifa_mediana_aerea_bob);
+
+          const tdMedBus = document.createElement("td");
+          tdMedBus.className = "num";
+          tdMedBus.dataset.label = "Mediana terrestre";
+          tdMedBus.dataset.value = d.tarifa_mediana_terrestre_bob != null ? String(d.tarifa_mediana_terrestre_bob) : "";
+          tdMedBus.textContent = fmtBob(d.tarifa_mediana_terrestre_bob);
+
+          const tdOps = document.createElement("td");
+          tdOps.className = "num";
+          tdOps.dataset.label = "Operadores";
+          tdOps.dataset.value = String(d.operadores);
+          tdOps.textContent = fmtInt(d.operadores);
+
+          tr.append(th, tdSigla, tdTot, tdAir, tdBus, tdMedAir, tdMedBus, tdOps);
+          tbody.append(tr);
+        }
+      }
+
+      initTablist(document.getElementById("map-mode-tabs"), (tab: string) => {
+        currentMode = tab;
+        redrawMap();
+      });
+
+      renderDetail(selectedCode);
+      redrawMap();
+    }
+
+    init();
+  </script>
+</BaseLayout>

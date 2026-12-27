@@ -1,0 +1,7 @@
+codigo,nombre,modo_aplicable,regulada_att,descripcion,valid_from,valid_to
+ECONOMICA,Económica,AEREO,false,Cabina aérea comercial estándar (ECONOMICA y ECONOMY).,2025-01-01,
+NORMAL,Normal,TERRESTRE,true,Servicio terrestre básico regulado en todos los corredores de ATT-DJ-RAR-TR LP 32 2025.,2025-01-01,
+SEMICAMA,Semicama,TERRESTRE,true,Servicio terrestre semicama (normaliza SEMI CAMA y SEMI-CAMA) regulado en 26 de 30 entradas ATT.,2025-01-01,
+CAMA,Cama,TERRESTRE,true,Servicio terrestre cama regulado en 26 de 30 entradas ATT.,2025-01-01,
+SUITE,Suite,TERRESTRE,false,Servicio terrestre premium (SUITE y BUS CAMA SUITE) no sujeto a banda tarifaria ATT 32/2025.,2025-01-01,
+SIN_CATEGORIA,Sin categoría,AMBOS,false,Registros sin etiqueta de cabina o categoría reconocible en la fuente.,2025-01-01,

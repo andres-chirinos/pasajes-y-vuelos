@@ -1,0 +1,67 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "missingValues": [""],
+  "primaryKey": "nodo_id",
+  "fields": [
+    {
+      "name": "nodo_id",
+      "type": "string",
+      "description": "Identificador único snake_case del nodo de transporte.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "tipo_nodo",
+      "type": "string",
+      "description": "Clasificación operativa del nodo: aeropuerto o terminal terrestre.",
+      "constraints": { "required": true, "enum": ["aeropuerto", "terminal"] }
+    },
+    {
+      "name": "iata",
+      "type": "string",
+      "description": "Código IATA de tres letras cuando tipo_nodo es aeropuerto; vacío en terminales terrestres.",
+      "constraints": { "pattern": "^[A-Z]{3}$" }
+    },
+    {
+      "name": "nombre_canonico",
+      "type": "string",
+      "description": "Nombre canónico legible del nodo de transporte.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "ciudad",
+      "type": "string",
+      "description": "Ciudad boliviana donde opera el nodo.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "codigo_ine_departamento",
+      "type": "string",
+      "description": "Código INE-DPA de dos dígitos (01-09) del departamento al que pertenece el nodo.",
+      "constraints": { "required": true, "pattern": "^0[1-9]$" }
+    },
+    {
+      "name": "departamento",
+      "type": "string",
+      "description": "Nombre oficial del departamento.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "corredor",
+      "type": "string",
+      "description": "Corredor territorial mutuamente excluyente asignado al nodo.",
+      "constraints": { "required": true, "enum": ["TRONCAL", "SUR", "NORTE", "FRONTERA"] }
+    },
+    {
+      "name": "latitud",
+      "type": "number",
+      "description": "Latitud geográfica WGS84 en grados decimales.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "longitud",
+      "type": "number",
+      "description": "Longitud geográfica WGS84 en grados decimales.",
+      "constraints": { "required": true }
+    }
+  ]
+}

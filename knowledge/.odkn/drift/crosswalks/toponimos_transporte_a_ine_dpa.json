@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-12-27T04:10:16Z",
+  "concept_id": "crosswalks/toponimos_transporte_a_ine_dpa",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 11840,
+        "checks": [
+          {
+            "affected_count": 0,
+            "rule_id": "crosswalk-integrity",
+            "severity": "info",
+            "status": "pass"
+          }
+        ],
+        "profiled_at": "2026-12-27T04:10:16Z",
+        "row_count": 157
+      },
+      "target_ref": "crosswalks/data/toponimos_transporte_a_ine_dpa.csv",
+      "target_sha256": "8c42be89c57e88eb290e2ce927b6dc6fb4239b931e5ffe5c31352f84108da566"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-27T04:10:16Z",
+  "concept_id": "classifications/categorias_cabina",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 802,
+        "profiled_at": "2026-12-27T04:10:16Z",
+        "row_count": 6
+      },
+      "target_ref": "classifications/data/categorias_cabina.csv",
+      "target_sha256": "86d1ea49ac4c156d118f043fbac87ef5f85567cc6a905cfe1d939d8f71b0fa00"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

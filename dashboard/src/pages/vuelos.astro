@@ -1,0 +1,435 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Vuelos"
+  eyebrow="Operación aeroportuaria en Bolivia"
+  subtitle="Estados reportados, puntualidad observada e itinerarios registrados en los tableros oficiales de NAABOL."
+  source="NAABOL"
+  active="vuelos"
+>
+  <section class="kpi-strip" aria-label="Indicadores de operación aérea">
+    <div class="kpi-cell">
+      <p class="kpi-label">Operaciones</p>
+      <p class="kpi-value" id="vue-kpi-total">—</p>
+      <p class="kpi-note" id="vue-kpi-ops-note">Salidas y llegadas registradas</p>
+    </div>
+    <div class="kpi-cell">
+      <p class="kpi-label">Con estado informado</p>
+      <p class="kpi-value kpi-value--accent" id="vue-kpi-con-estado">—</p>
+      <p class="kpi-note" id="vue-kpi-sin-estado-note">Registros sin reporte aparte</p>
+    </div>
+    <div class="kpi-cell">
+      <p class="kpi-label">Puntualidad</p>
+      <p class="kpi-value kpi-value--accent" id="vue-kpi-puntualidad">—</p>
+      <p class="kpi-note" id="vue-kpi-puntualidad-note">Sobre operaciones informadas</p>
+    </div>
+    <div class="kpi-cell">
+      <p class="kpi-label">Incidencias</p>
+      <p class="kpi-value" id="vue-kpi-incidencias">—</p>
+      <p class="kpi-note">Demorados y cancelados</p>
+    </div>
+    <div class="kpi-cell">
+      <p class="kpi-label">Aeropuertos</p>
+      <p class="kpi-value" id="vue-kpi-aeropuertos">—</p>
+      <p class="kpi-note" id="vue-kpi-aerolineas-note">Aerolíneas registradas</p>
+    </div>
+  </section>
+
+  <div class="grid-12">
+    <section class="card span-6">
+      <div class="card-head">
+        <div class="card-head-text">
+          <h2>Estados</h2>
+          <p class="card-desc">
+            Distribución de operaciones con estado informado en tableros NAABOL.
+          </p>
+        </div>
+      </div>
+      <figure class="chart-figure">
+        <div id="vuelos-estados-chart" class="chart-host"></div>
+        <figcaption class="chart-caption" id="vuelos-estados-caption">
+          Los registros sin estado informado se contabilizan de forma transparente fuera del denominador de puntualidad.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="card span-6">
+      <div class="card-head">
+        <div class="card-head-text">
+          <h2 id="aeropuertos-heading">Aeropuertos</h2>
+          <p class="card-desc">
+            Operaciones registradas, con estado informado y puntualidad por aeropuerto.
+          </p>
+        </div>
+      </div>
+      <div tabindex="0" role="region" aria-labelledby="aeropuertos-heading" class="table-wrapper">
+        <table id="vuelos-aeropuertos-table" class="editorial-table table-stack">
+          <caption>Resumen operativo por aeropuerto boliviano.</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-type="text">
+                <button type="button" commandfor="vuelos-aeropuertos-table" command="--sort" aria-description="Ordenable">
+                  <span>Aeropuerto</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" class="num" data-type="number">
+                <button type="button" commandfor="vuelos-aeropuertos-table" command="--sort" aria-description="Ordenable">
+                  <span>Total</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" class="num" data-type="number">
+                <button type="button" commandfor="vuelos-aeropuertos-table" command="--sort" aria-description="Ordenable">
+                  <span>Con estado</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" class="num" data-type="number">
+                <button type="button" commandfor="vuelos-aeropuertos-table" command="--sort" aria-description="Ordenable">
+                  <span>Puntualidad</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="vuelos-aeropuertos-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <div class="card-head">
+        <div class="card-head-text">
+          <h2 id="aerolineas-heading">Aerolíneas</h2>
+          <p class="card-desc">Distribución de vuelos registrados y con estado reportado por aerolínea.</p>
+        </div>
+      </div>
+      <div tabindex="0" role="region" aria-labelledby="aerolineas-heading" class="table-wrapper">
+        <table id="vuelos-aerolineas-table" class="editorial-table table-stack">
+          <caption>Actividad registrada por aerolínea en tableros NAABOL.</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-type="text">
+                <button type="button" commandfor="vuelos-aerolineas-table" command="--sort" aria-description="Ordenable">
+                  <span>Aerolínea</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" class="num" data-type="number">
+                <button type="button" commandfor="vuelos-aerolineas-table" command="--sort" aria-description="Ordenable">
+                  <span>Total</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" class="num" data-type="number">
+                <button type="button" commandfor="vuelos-aerolineas-table" command="--sort" aria-description="Ordenable">
+                  <span>Con estado</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" class="num" data-type="number">
+                <button type="button" commandfor="vuelos-aerolineas-table" command="--sort" aria-description="Ordenable">
+                  <span>Puntualidad</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="vuelos-aerolineas-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <div class="card-head">
+        <div class="card-head-text">
+          <h2 id="tablero-heading">Tablero</h2>
+          <p class="card-desc">
+            Itinerarios registrados en aeropuertos del país. Se muestran primero los vuelos con estado informado.
+          </p>
+        </div>
+        <span class="card-meta" id="vuelos-count-label"></span>
+      </div>
+
+      <search>
+        <div class="filter-bar">
+          <div class="control-group">
+            <label for="vuelos-airport-filter" class="control-label">Aeropuerto</label>
+            <select id="vuelos-airport-filter" class="select-field">
+              <option value="todos">Todos</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="vuelos-op-filter" class="control-label">Operación</label>
+            <select id="vuelos-op-filter" class="select-field">
+              <option value="todas">Todas</option>
+              <option value="Salida">Salida</option>
+              <option value="Llegada">Llegada</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="vuelos-status-filter" class="control-label">Estado</label>
+            <select id="vuelos-status-filter" class="select-field">
+              <option value="con_estado">Con estado informado</option>
+              <option value="todos">Todos los registros</option>
+            </select>
+          </div>
+          <div class="control-group" style="flex: 1 1 200px;">
+            <label for="vuelos-search-input" class="visually-hidden">Filtrar tablero de vuelos</label>
+            <input
+              id="vuelos-search-input"
+              class="input-field"
+              type="search"
+              placeholder="Filtrar por vuelo, aerolínea o ruta..."
+              style="inline-size: 100%;"
+            />
+          </div>
+        </div>
+      </search>
+
+      <div tabindex="0" role="region" aria-labelledby="tablero-heading" class="table-wrapper">
+        <table id="vuelos-tablero-table" class="editorial-table table-stack">
+          <caption>Itinerarios y estados operativos observados en NAABOL.</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-type="text">
+                <button type="button" commandfor="vuelos-tablero-table" command="--sort" aria-description="Ordenable">
+                  <span>Aeropuerto</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" data-type="text">
+                <button type="button" commandfor="vuelos-tablero-table" command="--sort" aria-description="Ordenable">
+                  <span>Operación</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" data-type="text">
+                <button type="button" commandfor="vuelos-tablero-table" command="--sort" aria-description="Ordenable">
+                  <span>Vuelo</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" data-type="text">
+                <button type="button" commandfor="vuelos-tablero-table" command="--sort" aria-description="Ordenable">
+                  <span>Aerolínea</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" data-type="text">
+                <button type="button" commandfor="vuelos-tablero-table" command="--sort" aria-description="Ordenable">
+                  <span>Ruta</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" data-type="text">
+                <button type="button" commandfor="vuelos-tablero-table" command="--sort" aria-description="Ordenable">
+                  <span>Programado</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" data-type="text">
+                <button type="button" commandfor="vuelos-tablero-table" command="--sort" aria-description="Ordenable">
+                  <span>Estado</span><span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="vuelos-tablero-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    import { renderFlightStatusesChart } from "../lib/charts.js";
+    import { clearTableSort, fetchJson, fmtInt, fmtPct, initSortableTable, normalizeText } from "../lib/ui.js";
+
+    function estadoPillClass(grupo: string) {
+      if (grupo === "Incidencia") return "pill pill--danger";
+      if (grupo === "Puntual") return "pill pill--accent";
+      if (grupo === "Informativo") return "pill pill--ochre";
+      return "pill pill--muted";
+    }
+
+    async function init() {
+      initSortableTable(document.getElementById("vuelos-aeropuertos-table"));
+      initSortableTable(document.getElementById("vuelos-aerolineas-table"));
+      initSortableTable(document.getElementById("vuelos-tablero-table"));
+
+      const data = await fetchJson("data/vuelos.json");
+      const r = data.resumen;
+
+      const setText = (id: string, val: string) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setText("vue-kpi-total", fmtInt(r.total_registros));
+      setText("vue-kpi-ops-note", `${fmtInt(r.salidas)} salidas · ${fmtInt(r.llegadas)} llegadas`);
+      setText("vue-kpi-con-estado", fmtInt(r.con_estado));
+      setText("vue-kpi-sin-estado-note", `${fmtInt(r.sin_estado)} registros sin reporte`);
+      setText("vue-kpi-puntualidad", r.puntualidad_pct != null ? fmtPct(r.puntualidad_pct) : "—");
+      setText("vue-kpi-puntualidad-note", `${fmtInt(r.puntuales)} puntuales de ${fmtInt(r.con_estado)} informados`);
+      setText("vue-kpi-incidencias", fmtInt(r.demorados + r.cancelados));
+      setText("vue-kpi-aeropuertos", fmtInt(r.aeropuertos_con_operaciones));
+      setText("vue-kpi-aerolineas-note", `${fmtInt(r.aerolineas_activas)} aerolíneas registradas`);
+
+      setText(
+        "vuelos-estados-caption",
+        `${fmtInt(r.con_estado)} operaciones con estado informado y ${fmtInt(r.sin_estado)} sin reporte en el corte.`
+      );
+
+      const chartHost = document.getElementById("vuelos-estados-chart");
+      if (chartHost) {
+        renderFlightStatusesChart(chartHost, data.estados || []);
+      }
+
+      // Populate airport filter & table
+      const apSelect = document.getElementById("vuelos-airport-filter") as HTMLSelectElement | null;
+      const apBody = document.getElementById("vuelos-aeropuertos-body");
+      if (apBody) {
+        apBody.replaceChildren();
+        for (const ap of data.aeropuertos || []) {
+          if (apSelect) {
+            const opt = document.createElement("option");
+            opt.value = ap.iata || ap.aeropuerto;
+            opt.textContent = ap.iata ? `${ap.ciudad || ap.aeropuerto} (${ap.iata})` : ap.aeropuerto;
+            apSelect.append(opt);
+          }
+
+          const tr = document.createElement("tr");
+          const th = document.createElement("th");
+          th.scope = "row";
+          th.textContent = ap.iata ? `${ap.aeropuerto} (${ap.iata})` : ap.aeropuerto;
+
+          const tdTot = document.createElement("td");
+          tdTot.className = "num";
+          tdTot.dataset.label = "Total";
+          tdTot.dataset.value = String(ap.operaciones_totales);
+          tdTot.textContent = fmtInt(ap.operaciones_totales);
+
+          const tdCon = document.createElement("td");
+          tdCon.className = "num";
+          tdCon.dataset.label = "Con estado";
+          tdCon.dataset.value = String(ap.operaciones_con_estado);
+          tdCon.textContent = fmtInt(ap.operaciones_con_estado);
+
+          const tdPunt = document.createElement("td");
+          tdPunt.className = "num";
+          tdPunt.dataset.label = "Puntualidad";
+          tdPunt.dataset.value = ap.puntualidad_pct != null ? String(ap.puntualidad_pct) : "";
+          tdPunt.textContent = ap.puntualidad_pct != null ? fmtPct(ap.puntualidad_pct) : "Sin reporte";
+
+          tr.append(th, tdTot, tdCon, tdPunt);
+          apBody.append(tr);
+        }
+      }
+
+      // Airlines table
+      const alBody = document.getElementById("vuelos-aerolineas-body");
+      if (alBody) {
+        alBody.replaceChildren();
+        for (const al of data.aerolineas || []) {
+          const tr = document.createElement("tr");
+          const th = document.createElement("th");
+          th.scope = "row";
+          th.textContent = al.aerolinea;
+
+          const tdTot = document.createElement("td");
+          tdTot.className = "num";
+          tdTot.dataset.label = "Total";
+          tdTot.dataset.value = String(al.operaciones_totales);
+          tdTot.textContent = fmtInt(al.operaciones_totales);
+
+          const tdCon = document.createElement("td");
+          tdCon.className = "num";
+          tdCon.dataset.label = "Con estado";
+          tdCon.dataset.value = String(al.operaciones_con_estado);
+          tdCon.textContent = fmtInt(al.operaciones_con_estado);
+
+          const tdPunt = document.createElement("td");
+          tdPunt.className = "num";
+          tdPunt.dataset.label = "Puntualidad";
+          tdPunt.dataset.value = al.puntualidad_pct != null ? String(al.puntualidad_pct) : "";
+          tdPunt.textContent = al.puntualidad_pct != null ? fmtPct(al.puntualidad_pct) : "Sin reporte";
+
+          tr.append(th, tdTot, tdCon, tdPunt);
+          alBody.append(tr);
+        }
+      }
+
+      const opSelect = document.getElementById("vuelos-op-filter") as HTMLSelectElement | null;
+      const statusSelect = document.getElementById("vuelos-status-filter") as HTMLSelectElement | null;
+      const searchInput = document.getElementById("vuelos-search-input") as HTMLInputElement | null;
+
+      function renderBoard() {
+        const apVal = apSelect?.value || "todos";
+        const opVal = opSelect?.value || "todas";
+        const statusVal = statusSelect?.value || "con_estado";
+        const q = normalizeText(searchInput?.value || "");
+
+        const filtered = (data.vuelos || []).filter((row: any) => {
+          if (apVal !== "todos" && (row.iata || row.aeropuerto) !== apVal) return false;
+          if (opVal !== "todas" && row.operacion !== opVal) return false;
+          if (statusVal === "con_estado" && !row.tiene_estado) return false;
+          if (q) {
+            const hay = normalizeText(`${row.aeropuerto} ${row.iata} ${row.vuelo} ${row.aerolinea} ${row.ruta} ${row.estado}`);
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const shown = filtered.slice(0, 120);
+        setText(
+          "vuelos-count-label",
+          filtered.length > shown.length
+            ? `Mostrando ${fmtInt(shown.length)} de ${fmtInt(filtered.length)} operaciones`
+            : `${fmtInt(filtered.length)} operaciones`
+        );
+
+        clearTableSort(document.getElementById("vuelos-tablero-table"));
+        const tbody = document.getElementById("vuelos-tablero-body");
+        if (!tbody) return;
+        tbody.replaceChildren();
+
+        for (const row of shown) {
+          const tr = document.createElement("tr");
+
+          const th = document.createElement("th");
+          th.scope = "row";
+          th.textContent = row.iata ? `${row.ciudad || row.aeropuerto} (${row.iata})` : row.aeropuerto;
+
+          const tdOp = document.createElement("td");
+          tdOp.dataset.label = "Operación";
+          tdOp.textContent = row.operacion;
+
+          const tdVuelo = document.createElement("td");
+          tdVuelo.dataset.label = "Vuelo";
+          tdVuelo.textContent = row.vuelo || "—";
+
+          const tdAerolinea = document.createElement("td");
+          tdAerolinea.dataset.label = "Aerolínea";
+          tdAerolinea.textContent = row.aerolinea;
+
+          const tdRuta = document.createElement("td");
+          tdRuta.dataset.label = "Ruta";
+          tdRuta.textContent = row.ruta;
+
+          const tdFecha = document.createElement("td");
+          tdFecha.dataset.label = "Programado";
+          tdFecha.textContent = row.fecha_hora || "—";
+
+          const tdEstado = document.createElement("td");
+          tdEstado.dataset.label = "Estado";
+          tdEstado.dataset.value = row.estado;
+          const pill = document.createElement("span");
+          pill.className = estadoPillClass(row.grupo_estado);
+          pill.textContent = row.estado;
+          tdEstado.append(pill);
+
+          tr.append(th, tdOp, tdVuelo, tdAerolinea, tdRuta, tdFecha, tdEstado);
+          tbody.append(tr);
+        }
+      }
+
+      apSelect?.addEventListener("change", renderBoard);
+      opSelect?.addEventListener("change", renderBoard);
+      statusSelect?.addEventListener("change", renderBoard);
+      searchInput?.addEventListener("input", renderBoard);
+
+      renderBoard();
+    }
+
+    init();
+  </script>
+</BaseLayout>

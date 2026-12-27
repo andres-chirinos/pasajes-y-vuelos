@@ -1,0 +1,56 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "missingValues": [""],
+  "primaryKey": "codigo",
+  "fields": [
+    {
+      "name": "codigo",
+      "type": "string",
+      "description": "Código canónico del estado operativo de vuelo en NAABOL.",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "SIN_ESTADO",
+          "EN_HORARIO",
+          "PRE_EMBARQUE",
+          "ABORDANDO",
+          "CONFIRMADO",
+          "EN_TIERRA",
+          "APROXIMADO",
+          "DEMORADO",
+          "CANCELADO",
+          "DESPEGADO",
+          "OTRO"
+        ]
+      }
+    },
+    {
+      "name": "nombre",
+      "type": "string",
+      "description": "Etiqueta legible en español del estado operativo.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "tipo_estado",
+      "type": "string",
+      "description": "Agrupación analítica para puntualidad: PUNTUAL, INCIDENCIA, INFORMATIVO o AUSENTE.",
+      "constraints": { "required": true, "enum": ["PUNTUAL", "INCIDENCIA", "INFORMATIVO", "AUSENTE"] }
+    },
+    {
+      "name": "sinonimos_observados",
+      "type": "string",
+      "description": "Etiquetas crudas en español e inglés mapeadas a este código desde NAABOL FIDS."
+    },
+    {
+      "name": "valid_from",
+      "type": "string",
+      "description": "Inicio de vigencia ISO YYYY-MM-DD.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "valid_to",
+      "type": "string",
+      "description": "Fin exclusivo de vigencia; vacío indica vigencia abierta."
+    }
+  ]
+}

@@ -1,0 +1,444 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Tarifas"
+  eyebrow="Precios observados frente a referencias oficiales"
+  subtitle="Comparación de tarifas aéreas frente a techos DGAC y NAABOL, y tarifas terrestres frente a las bandas vigentes de la ATT."
+  source="DGAC · NAABOL · ATT · TodoPasaje"
+  active="tarifas"
+>
+  <section class="kpi-strip" aria-label="Indicadores tarifarios">
+    <div class="kpi-cell">
+      <p class="kpi-label">Aéreo directo</p>
+      <p class="kpi-value kpi-value--accent" id="tar-kpi-directo">—</p>
+      <p class="kpi-note" id="tar-kpi-directo-note">Ofertas frente a techo oficial</p>
+    </div>
+    <div class="kpi-cell">
+      <p class="kpi-label">Aéreo con escala</p>
+      <p class="kpi-value kpi-value--danger" id="tar-kpi-escala">—</p>
+      <p class="kpi-note" id="tar-kpi-escala-note">Itinerarios multitramo</p>
+    </div>
+    <div class="kpi-cell">
+      <p class="kpi-label">Terrestre en banda</p>
+      <p class="kpi-value kpi-value--accent" id="tar-kpi-en-banda">—</p>
+      <p class="kpi-note" id="tar-kpi-en-banda-note">Incluye bajo piso y en banda</p>
+    </div>
+    <div class="kpi-cell">
+      <p class="kpi-label">Terrestre sobre techo</p>
+      <p class="kpi-value kpi-value--danger" id="tar-kpi-sobre-techo">—</p>
+      <p class="kpi-note" id="tar-kpi-sobre-techo-note">Sobre banda máxima ATT</p>
+    </div>
+    <div class="kpi-cell">
+      <p class="kpi-label">No reguladas y sin tarifa</p>
+      <p class="kpi-value" id="tar-kpi-otros">—</p>
+      <p class="kpi-note" id="tar-kpi-otros-note">Categorías sin banda y sin precio</p>
+    </div>
+  </section>
+
+  <div class="filter-bar" style="justify-content: space-between;">
+    <div id="tarifas-mode-tabs" class="tab-strip" role="tablist" aria-label="Modo tarifario">
+      <button type="button" role="tab" class="tab-btn" id="tab-aereo" data-tab="aereo" aria-selected="true" aria-controls="panel-aereo">Aéreo</button>
+      <button type="button" role="tab" class="tab-btn" id="tab-terrestre" data-tab="terrestre" aria-selected="false" aria-controls="panel-terrestre">Terrestre</button>
+    </div>
+
+    <div class="filter-bar" style="margin-block-end: 0;">
+      <div class="control-group" id="air-service-filter-wrap">
+        <label for="air-service-filter" class="control-label">Servicio</label>
+        <select id="air-service-filter" class="select-field">
+          <option value="todos">Todos</option>
+          <option value="directo">Directo</option>
+          <option value="escala">Con escala</option>
+        </select>
+      </div>
+      <div class="control-group" id="bus-cat-filter-wrap" hidden>
+        <label for="bus-cat-filter" class="control-label">Categoría</label>
+        <select id="bus-cat-filter" class="select-field">
+          <option value="todas">Todas</option>
+          <option value="Cama">Cama</option>
+          <option value="Semicama">Semicama</option>
+          <option value="Normal">Normal</option>
+          <option value="Suite">Suite</option>
+          <option value="Sin categoría">Sin categoría</option>
+        </select>
+      </div>
+      <div class="control-group" id="bus-status-filter-wrap" hidden>
+        <label for="bus-status-filter" class="control-label">Estado</label>
+        <select id="bus-status-filter" class="select-field">
+          <option value="todos">Todos</option>
+          <option value="Sobre techo">Sobre techo</option>
+          <option value="En banda">En banda</option>
+          <option value="Bajo piso">Bajo piso</option>
+          <option value="No regulada">No regulada</option>
+          <option value="Sin tarifa publicada">Sin tarifa publicada</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aerial Tabpanel -->
+  <div id="panel-aereo" role="tabpanel" aria-labelledby="tab-aereo">
+    <div class="grid-12">
+      <section class="card span-12">
+        <div class="card-head">
+          <div class="card-head-text">
+            <h2>Brechas</h2>
+            <p class="card-desc">
+              Tarifa mediana observada (punto sólido) frente al techo oficial DGAC más uso de aeropuerto (círculo blanco), separando vuelos directos de itinerarios con escala.
+            </p>
+          </div>
+        </div>
+        <figure class="chart-figure">
+          <div id="tarifas-aereo-chart" class="chart-host"></div>
+          <figcaption class="chart-caption">
+            Los itinerarios con escala suman múltiples tramos y se muestran separados de la referencia directa.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="card span-12">
+        <div class="card-head">
+          <div class="card-head-text">
+            <h2 id="tarifas-aereo-heading">Rutas</h2>
+            <p class="card-desc">
+              Detalle por ruta dirigida y tipo de servicio frente a la tarifa máxima de referencia aérea.
+            </p>
+          </div>
+        </div>
+        <div tabindex="0" role="region" aria-labelledby="tarifas-aereo-heading" class="table-wrapper">
+          <table id="tarifas-aereo-table" class="editorial-table table-stack">
+            <caption>Tarifas aéreas observadas comparadas con referencia DGAC y NAABOL.</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-type="text">
+                  <button type="button" commandfor="tarifas-aereo-table" command="--sort" aria-description="Ordenable">
+                    <span>Ruta</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" data-type="text">
+                  <button type="button" commandfor="tarifas-aereo-table" command="--sort" aria-description="Ordenable">
+                    <span>Servicio</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" commandfor="tarifas-aereo-table" command="--sort" aria-description="Ordenable">
+                    <span>Ofertas</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" commandfor="tarifas-aereo-table" command="--sort" aria-description="Ordenable">
+                    <span>Mediana</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" commandfor="tarifas-aereo-table" command="--sort" aria-description="Ordenable">
+                    <span>Techo oficial</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" commandfor="tarifas-aereo-table" command="--sort" aria-description="Ordenable">
+                    <span>Brecha</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" data-type="text">
+                  <button type="button" commandfor="tarifas-aereo-table" command="--sort" aria-description="Ordenable">
+                    <span>Estado</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="tarifas-aereo-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Terrestrial Tabpanel -->
+  <div id="panel-terrestre" role="tabpanel" aria-labelledby="tab-terrestre" hidden>
+    <div class="grid-12">
+      <section class="card span-12">
+        <div class="card-head">
+          <div class="card-head-text">
+            <h2>Bandas</h2>
+            <p class="card-desc">
+              Tarifa mediana observada en buses interdepartamentales frente al límite máximo de la banda vigente de la ATT.
+            </p>
+          </div>
+        </div>
+        <figure class="chart-figure">
+          <div id="tarifas-terrestre-chart" class="chart-host"></div>
+          <figcaption class="chart-caption">
+            En corredores con carretera nueva y antigua se aplica la envolvente regulatoria combinada. Las ofertas sin precio publicado se excluyen del cálculo de medianas.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="card span-12">
+        <div class="card-head">
+          <div class="card-head-text">
+            <h2 id="tarifas-terrestre-heading">Corredores</h2>
+            <p class="card-desc">
+              Evaluación por ruta y categoría de asiento. Las categorías sin banda ATT se señalan como no reguladas.
+            </p>
+          </div>
+        </div>
+        <div tabindex="0" role="region" aria-labelledby="tarifas-terrestre-heading" class="table-wrapper">
+          <table id="tarifas-terrestre-table" class="editorial-table table-stack">
+            <caption>Tarifas terrestres observadas frente a bandas ATT-DJ-RAR-TR LP 32/2025.</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-type="text">
+                  <button type="button" commandfor="tarifas-terrestre-table" command="--sort" aria-description="Ordenable">
+                    <span>Ruta</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" data-type="text">
+                  <button type="button" commandfor="tarifas-terrestre-table" command="--sort" aria-description="Ordenable">
+                    <span>Categoría</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" commandfor="tarifas-terrestre-table" command="--sort" aria-description="Ordenable">
+                    <span>Con tarifa</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" commandfor="tarifas-terrestre-table" command="--sort" aria-description="Ordenable">
+                    <span>Mediana</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" commandfor="tarifas-terrestre-table" command="--sort" aria-description="Ordenable">
+                    <span>Banda ATT</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" commandfor="tarifas-terrestre-table" command="--sort" aria-description="Ordenable">
+                    <span>Brecha techo</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" data-type="text">
+                  <button type="button" commandfor="tarifas-terrestre-table" command="--sort" aria-description="Ordenable">
+                    <span>Estado</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="tarifas-terrestre-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    import { renderTariffGapChart } from "../lib/charts.js";
+    import { clearTableSort, fetchJson, fmtBob, fmtInt, fmtPct, initSortableTable, initTablist } from "../lib/ui.js";
+
+    function statusPillClass(estado: string) {
+      if (estado === "Sobre techo") return "pill pill--danger";
+      if (estado === "En techo" || estado === "En banda") return "pill pill--accent";
+      if (estado === "Bajo piso") return "pill pill--ochre";
+      return "pill pill--muted";
+    }
+
+    async function init() {
+      initSortableTable(document.getElementById("tarifas-aereo-table"));
+      initSortableTable(document.getElementById("tarifas-terrestre-table"));
+
+      const data = await fetchJson("data/tarifas.json");
+      const ra = data.resumen.aereo;
+      const rt = data.resumen.terrestre;
+
+      const setText = (id: string, val: string) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setText("tar-kpi-directo", fmtBob(ra.directo_mediana_bob));
+      setText(
+        "tar-kpi-directo-note",
+        `${fmtInt(ra.n_directo_sobre_techo)} de ${fmtInt(ra.directo_ofertas)} ofertas sobre techo`
+      );
+      setText("tar-kpi-escala", fmtBob(ra.escala_mediana_bob));
+      setText(
+        "tar-kpi-escala-note",
+        `${fmtInt(ra.n_escala_sobre_techo)} de ${fmtInt(ra.escala_ofertas)} ofertas sobre techo directo`
+      );
+      setText("tar-kpi-en-banda", fmtInt(rt.en_banda + rt.bajo_piso));
+      setText(
+        "tar-kpi-en-banda-note",
+        `${fmtInt(rt.en_banda)} en banda · ${fmtInt(rt.bajo_piso)} bajo piso`
+      );
+      setText("tar-kpi-sobre-techo", fmtInt(rt.n_sobre_techo));
+      setText(
+        "tar-kpi-sobre-techo-note",
+        `De ${fmtInt(rt.con_tarifa)} ofertas terrestres con precio`
+      );
+      setText("tar-kpi-otros", `${fmtInt(rt.n_no_reguladas)} / ${fmtInt(rt.sin_tarifa)}`);
+      setText("tar-kpi-otros-note", "No reguladas ATT / Sin tarifa publicada");
+
+      const airSelect = document.getElementById("air-service-filter") as HTMLSelectElement | null;
+      const busCatSelect = document.getElementById("bus-cat-filter") as HTMLSelectElement | null;
+      const busStatusSelect = document.getElementById("bus-status-filter") as HTMLSelectElement | null;
+
+      function renderAir() {
+        const filterVal = airSelect?.value || "todos";
+        const rows = (data.aereo || []).filter((r: any) => {
+          if (filterVal === "directo") return !r.es_escala;
+          if (filterVal === "escala") return r.es_escala;
+          return true;
+        });
+
+        const chartHost = document.getElementById("tarifas-aereo-chart");
+        if (chartHost) renderTariffGapChart(chartHost, rows, "aereo");
+
+        clearTableSort(document.getElementById("tarifas-aereo-table"));
+        const tbody = document.getElementById("tarifas-aereo-body");
+        if (!tbody) return;
+        tbody.replaceChildren();
+
+        for (const r of rows) {
+          const tr = document.createElement("tr");
+
+          const th = document.createElement("th");
+          th.scope = "row";
+          th.textContent = `${r.ruta} (${r.origen_iata}–${r.destino_iata})`;
+
+          const tdServ = document.createElement("td");
+          tdServ.dataset.label = "Servicio";
+          tdServ.textContent = r.tipo_servicio;
+
+          const tdFreq = document.createElement("td");
+          tdFreq.className = "num";
+          tdFreq.dataset.label = "Ofertas";
+          tdFreq.dataset.value = String(r.frecuencias);
+          tdFreq.textContent = fmtInt(r.frecuencias);
+
+          const tdMed = document.createElement("td");
+          tdMed.className = "num";
+          tdMed.dataset.label = "Mediana";
+          tdMed.dataset.value = r.tarifa_mediana_bob != null ? String(r.tarifa_mediana_bob) : "";
+          tdMed.textContent = fmtBob(r.tarifa_mediana_bob);
+
+          const tdTecho = document.createElement("td");
+          tdTecho.className = "num";
+          tdTecho.dataset.label = "Techo oficial";
+          tdTecho.dataset.value = r.tmr_dua_bob != null ? String(r.tmr_dua_bob) : "";
+          tdTecho.textContent = fmtBob(r.tmr_dua_bob);
+
+          const tdBrecha = document.createElement("td");
+          tdBrecha.className = "num";
+          tdBrecha.dataset.label = "Brecha";
+          tdBrecha.dataset.value = r.brecha_mediana_pct != null ? String(r.brecha_mediana_pct) : "";
+          tdBrecha.textContent = fmtPct(r.brecha_mediana_pct, true);
+
+          const tdEstado = document.createElement("td");
+          tdEstado.dataset.label = "Estado";
+          tdEstado.dataset.value = r.estado;
+          const pill = document.createElement("span");
+          pill.className = statusPillClass(r.estado);
+          pill.textContent = r.estado;
+          tdEstado.append(pill);
+
+          tr.append(th, tdServ, tdFreq, tdMed, tdTecho, tdBrecha, tdEstado);
+          tbody.append(tr);
+        }
+      }
+
+      function renderBus() {
+        const catVal = busCatSelect?.value || "todas";
+        const statusVal = busStatusSelect?.value || "todos";
+        const rows = (data.terrestre || []).filter((r: any) => {
+          if (catVal !== "todas" && r.categoria !== catVal) return false;
+          if (statusVal !== "todos" && r.estado !== statusVal) return false;
+          return true;
+        });
+
+        const chartHost = document.getElementById("tarifas-terrestre-chart");
+        if (chartHost) renderTariffGapChart(chartHost, rows, "terrestre");
+
+        clearTableSort(document.getElementById("tarifas-terrestre-table"));
+        const tbody = document.getElementById("tarifas-terrestre-body");
+        if (!tbody) return;
+        tbody.replaceChildren();
+
+        for (const r of rows) {
+          const tr = document.createElement("tr");
+
+          const th = document.createElement("th");
+          th.scope = "row";
+          th.textContent = r.ruta;
+
+          const tdCat = document.createElement("td");
+          tdCat.dataset.label = "Categoría";
+          tdCat.textContent = r.categoria;
+
+          const tdCon = document.createElement("td");
+          tdCon.className = "num";
+          tdCon.dataset.label = "Con tarifa";
+          tdCon.dataset.value = String(r.con_tarifa);
+          tdCon.textContent = r.sin_tarifa > 0 ? `${fmtInt(r.con_tarifa)} (+${fmtInt(r.sin_tarifa)} s/p)` : fmtInt(r.con_tarifa);
+
+          const tdMed = document.createElement("td");
+          tdMed.className = "num";
+          tdMed.dataset.label = "Mediana";
+          tdMed.dataset.value = r.tarifa_mediana_bob != null ? String(r.tarifa_mediana_bob) : "";
+          tdMed.textContent = fmtBob(r.tarifa_mediana_bob);
+
+          const tdBanda = document.createElement("td");
+          tdBanda.className = "num";
+          tdBanda.dataset.label = "Banda ATT";
+          tdBanda.dataset.value = r.banda_max_bob != null ? String(r.banda_max_bob) : "";
+          tdBanda.textContent =
+            r.banda_min_bob != null && r.banda_max_bob != null
+              ? `${fmtInt(r.banda_min_bob)}–${fmtInt(r.banda_max_bob)} BOB`
+              : "No regulada";
+
+          const tdBrecha = document.createElement("td");
+          tdBrecha.className = "num";
+          tdBrecha.dataset.label = "Brecha techo";
+          tdBrecha.dataset.value = r.brecha_techo_pct != null ? String(r.brecha_techo_pct) : "";
+          tdBrecha.textContent = fmtPct(r.brecha_techo_pct, true);
+
+          const tdEstado = document.createElement("td");
+          tdEstado.dataset.label = "Estado";
+          tdEstado.dataset.value = r.estado;
+          const pill = document.createElement("span");
+          pill.className = statusPillClass(r.estado);
+          pill.textContent = r.estado;
+          tdEstado.append(pill);
+
+          tr.append(th, tdCat, tdCon, tdMed, tdBanda, tdBrecha, tdEstado);
+          tbody.append(tr);
+        }
+      }
+
+      const panelAir = document.getElementById("panel-aereo");
+      const panelBus = document.getElementById("panel-terrestre");
+      const airWrap = document.getElementById("air-service-filter-wrap");
+      const busCatWrap = document.getElementById("bus-cat-filter-wrap");
+      const busStatusWrap = document.getElementById("bus-status-filter-wrap");
+
+      initTablist(document.getElementById("tarifas-mode-tabs"), (tab: string) => {
+        const isAir = tab === "aereo";
+        if (panelAir) panelAir.hidden = !isAir;
+        if (panelBus) panelBus.hidden = isAir;
+        if (airWrap) airWrap.hidden = !isAir;
+        if (busCatWrap) busCatWrap.hidden = isAir;
+        if (busStatusWrap) busStatusWrap.hidden = isAir;
+      });
+
+      airSelect?.addEventListener("change", renderAir);
+      busCatSelect?.addEventListener("change", renderBus);
+      busStatusSelect?.addEventListener("change", renderBus);
+
+      renderAir();
+      renderBus();
+    }
+
+    init();
+  </script>
+</BaseLayout>

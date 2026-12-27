@@ -1,0 +1,51 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "missingValues": [""],
+  "primaryKey": "codigo",
+  "fields": [
+    {
+      "name": "codigo",
+      "type": "string",
+      "description": "Código canónico de categoría de cabina aérea o servicio terrestre.",
+      "constraints": {
+        "required": true,
+        "enum": ["ECONOMICA", "NORMAL", "SEMICAMA", "CAMA", "SUITE", "SIN_CATEGORIA"]
+      }
+    },
+    {
+      "name": "nombre",
+      "type": "string",
+      "description": "Etiqueta legible en español de la categoría.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "modo_aplicable",
+      "type": "string",
+      "description": "Modo al que corresponde la categoría (AEREO, TERRESTRE o AMBOS).",
+      "constraints": { "required": true, "enum": ["AEREO", "TERRESTRE", "AMBOS"] }
+    },
+    {
+      "name": "regulada_att",
+      "type": "boolean",
+      "description": "Indica si la categoría cuenta con banda tarifaria terrestre en ATT-DJ-RAR-TR LP 32 2025.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "descripcion",
+      "type": "string",
+      "description": "Descripción operativa y equivalencias de origen.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "valid_from",
+      "type": "string",
+      "description": "Inicio de vigencia ISO YYYY-MM-DD.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "valid_to",
+      "type": "string",
+      "description": "Fin exclusivo de vigencia; vacío indica vigencia abierta."
+    }
+  ]
+}

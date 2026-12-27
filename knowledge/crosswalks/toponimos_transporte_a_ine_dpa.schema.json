@@ -1,0 +1,40 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "missingValues": [""],
+  "fields": [
+    {
+      "name": "source_code",
+      "type": "string",
+      "description": "Topónimo, código IATA, variante ortográfica NAABOL o cadena de cuarentena observada en las fuentes.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "target_code",
+      "type": "string",
+      "description": "Código INE-DPA de dos dígitos (01-09) destino; vacío únicamente en filas explícitas de cuarentena 1:0.",
+      "constraints": { "pattern": "^0[1-9]$" }
+    },
+    {
+      "name": "valid_from",
+      "type": "string",
+      "description": "Inicio del intervalo semiabierto de vigencia [valid_from, valid_to) en formato YYYY-MM-DD.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "valid_to",
+      "type": "string",
+      "description": "Fin exclusivo de vigencia en formato YYYY-MM-DD; vacío indica vigencia abierta."
+    },
+    {
+      "name": "cardinality",
+      "type": "string",
+      "description": "Cardinalidad XKOS de la correspondencia (N:1 para mapeo departamental y 1:0 para cuarentena explícita).",
+      "constraints": { "required": true, "enum": ["1:1", "1:N", "N:1", "M:N", "1:0", "0:1"] }
+    },
+    {
+      "name": "rule_ref",
+      "type": "string",
+      "description": "Ruta absoluta dentro del paquete hacia el concepto Rule que gobierna la transformación o cuarentena."
+    }
+  ]
+}

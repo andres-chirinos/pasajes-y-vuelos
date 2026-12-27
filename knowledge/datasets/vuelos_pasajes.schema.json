@@ -1,0 +1,167 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "missingValues": [""],
+  "fields": [
+    {
+      "name": "fecha_consulta",
+      "type": "string",
+      "description": "Marca temporal de extracción desde TodoPasaje (YYYY-MM-DD HH:MM:SS, hora local Bolivia UTC-4).",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "tipo_transporte",
+      "type": "string",
+      "description": "Tipo de servicio crudo en TodoPasaje: VUELO o BUS.",
+      "constraints": { "required": true, "enum": ["VUELO", "BUS"] }
+    },
+    {
+      "name": "fecha_salida",
+      "type": "date",
+      "description": "Fecha programada de salida del servicio en formato ISO YYYY-MM-DD.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "origen_codigo",
+      "type": "string",
+      "description": "Código IATA en mayúsculas (VUELO) o nombre de ciudad en mayúsculas ASCII (BUS) de origen; puede quedar vacío en filas en cuarentena (origen_o_destino_vacio)."
+    },
+    {
+      "name": "origen_nombre",
+      "type": "string",
+      "description": "Nombre de ciudad o terminal de origen reportado por la fuente."
+    },
+    {
+      "name": "destino_codigo",
+      "type": "string",
+      "description": "Código IATA en mayúsculas (VUELO) o nombre de ciudad en mayúsculas ASCII (BUS) de destino; puede quedar vacío en filas en cuarentena (origen_o_destino_vacio)."
+    },
+    {
+      "name": "destino_nombre",
+      "type": "string",
+      "description": "Nombre de ciudad o terminal de destino reportado por la fuente."
+    },
+    {
+      "name": "empresa_aerolinea",
+      "type": "string",
+      "description": "Nombre de la aerolínea o empresa de transporte terrestre."
+    },
+    {
+      "name": "codigo_empresa",
+      "type": "string",
+      "description": "Código IATA de aerolínea o identificador de operador terrestre en TodoPasaje."
+    },
+    {
+      "name": "numero_vuelo_bus",
+      "type": "string",
+      "description": "Número de vuelo(s) concatenados o código de salida/vehículo de bus."
+    },
+    {
+      "name": "fecha_hora_salida",
+      "type": "string",
+      "description": "Fecha y hora programada de salida (YYYY-MM-DD HH:MM)."
+    },
+    {
+      "name": "fecha_hora_llegada",
+      "type": "string",
+      "description": "Fecha y hora programada de llegada (YYYY-MM-DD HH:MM)."
+    },
+    {
+      "name": "categoria_cabina",
+      "type": "string",
+      "description": "Categoría cruda de cabina aérea o servicio de bus reportada por TodoPasaje."
+    },
+    {
+      "name": "detalles_vehiculo",
+      "type": "string",
+      "description": "Descripción de aeronave o configuración de asientos del bus."
+    },
+    {
+      "name": "escalas_duracion",
+      "type": "string",
+      "description": "Resumen textual de escalas y duración estimada del trayecto."
+    },
+    {
+      "name": "es_escala",
+      "type": "boolean",
+      "description": "Indica si el trayecto incluye al menos una escala intermedia.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "numero_escalas",
+      "type": "integer",
+      "description": "Cantidad observada de escalas intermedias del servicio.",
+      "constraints": { "required": true, "minimum": 0 }
+    },
+    {
+      "name": "precio_bob",
+      "type": "number",
+      "description": "Tarifa publicada observada en bolivianos (BOB); 0.0 indica ausencia de tarifa publicada.",
+      "constraints": { "required": true, "minimum": 0 }
+    },
+    {
+      "name": "precio_max_bob",
+      "type": "number",
+      "description": "Tarifa máxima reportada para la salida en bolivianos (BOB).",
+      "constraints": { "required": true, "minimum": 0 }
+    },
+    {
+      "name": "precio_minimo_bob",
+      "type": "number",
+      "description": "Tarifa mínima reportada para la salida en bolivianos (BOB).",
+      "constraints": { "required": true, "minimum": 0 }
+    },
+    {
+      "name": "modo_transporte",
+      "type": "string",
+      "description": "Modo de transporte canónico conforme a la clasificación modos_transporte.",
+      "constraints": { "required": true, "enum": ["AEREO", "TERRESTRE"] }
+    },
+    {
+      "name": "categoria_normalizada",
+      "type": "string",
+      "description": "Categoría canónica conforme a la clasificación categorias_cabina.",
+      "constraints": {
+        "required": true,
+        "enum": ["ECONOMICA", "NORMAL", "SEMICAMA", "CAMA", "SUITE", "SIN_CATEGORIA"]
+      }
+    },
+    {
+      "name": "codigo_ine_origen",
+      "type": "string",
+      "description": "Código INE-DPA de dos dígitos (01-09) del departamento de origen.",
+      "constraints": { "pattern": "^0[1-9]$" }
+    },
+    {
+      "name": "codigo_ine_destino",
+      "type": "string",
+      "description": "Código INE-DPA de dos dígitos (01-09) del departamento de destino.",
+      "constraints": { "pattern": "^0[1-9]$" }
+    },
+    {
+      "name": "corredor",
+      "type": "string",
+      "description": "Corredor de transporte asignado por precedencia simétrica (FRONTERA > NORTE > SUR > TRONCAL).",
+      "constraints": { "enum": ["TRONCAL", "SUR", "NORTE", "FRONTERA"] }
+    },
+    {
+      "name": "sin_tarifa_publicada",
+      "type": "boolean",
+      "description": "Verdadero cuando precio_bob <= 0.0 y la salida debe excluirse de estadísticas tarifarias.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "es_cuarentena",
+      "type": "boolean",
+      "description": "Indica si la fila quedó en cuarentena 1:0 por origen/destino internacional o no catalogado.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "motivo_cuarentena",
+      "type": "string",
+      "description": "Motivo explícito de cuarentena 1:0 cuando es_cuarentena es verdadero.",
+      "constraints": {
+        "enum": ["origen_o_destino_vacio", "ruta_internacional", "ciudad_no_catalogada"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+codigo,nombre,descripcion,valid_from,valid_to
+AEREO,Transporte aéreo,Operaciones de aviación comercial nacional registradas en TodoPasaje (VUELO) o NAABOL FIDS.,2025-01-01,
+TERRESTRE,Transporte terrestre,Servicios regulares interdepartamentales de bus comercial registrados en TodoPasaje (BUS).,2025-01-01,

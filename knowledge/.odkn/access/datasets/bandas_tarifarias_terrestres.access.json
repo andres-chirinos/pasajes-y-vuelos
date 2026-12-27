@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "datasets/bandas_tarifarias_terrestres",
+  "resources": [
+    {
+      "id": "bandas_tarifarias_terrestres_csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datasets/data/bandas_tarifarias_terrestres.csv",
+      "contract_ref": "datasets/bandas_tarifarias_terrestres.schema.json",
+      "connector_id": "duckdb-csv",
+      "capabilities": [
+        "csv-read",
+        "sql-query"
+      ],
+      "max_bytes_hint": 65536
+    }
+  ]
+}

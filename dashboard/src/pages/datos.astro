@@ -1,0 +1,361 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const rawBase = (import.meta.env.BASE_URL || "/").trim() || "/";
+const withLead = rawBase.startsWith("/") ? rawBase : `/${rawBase}`;
+const base = withLead.endsWith("/") ? withLead : `${withLead}/`;
+const dataHref = (file: string) => `${base}data/${file}`;
+
+const datasets = [
+  {
+    id: "pasajes",
+    title: "Pasajes",
+    desc: "Oferta publicada de vuelos y buses interdepartamentales con origen, destino, operador y tarifas en bolivianos.",
+    file: "pasajes.csv",
+  },
+  {
+    id: "vuelos",
+    title: "Vuelos",
+    desc: "Itinerarios, aeropuertos, aerolíneas y estados operativos observados en tableros de NAABOL.",
+    file: "vuelos.csv",
+  },
+  {
+    id: "aereo",
+    title: "Aéreo",
+    desc: "Tarifas máximas de referencia aérea y derecho de uso aeroportuario establecidos por DGAC y NAABOL.",
+    file: "tarifas_aereas.csv",
+  },
+  {
+    id: "bandas",
+    title: "Bandas",
+    desc: "Bandas tarifarias vigentes de la ATT para corredores interdepartamentales de transporte terrestre.",
+    file: "bandas_terrestres.csv",
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Datos"
+  eyebrow="Consulta abierta y descargas directas"
+  subtitle="Tablas temáticas limpias en español listas para consulta en línea o descarga directa en formato abierto."
+  active="datos"
+>
+  <section class="card" style="margin-block-end: 1.5rem;">
+    <div class="card-head">
+      <div class="card-head-text">
+        <h2>Descargas</h2>
+        <p class="card-desc">
+          Cuatro tablas temáticas con encabezados en español y registros directamente observados.
+        </p>
+      </div>
+    </div>
+
+    <div class="download-grid">
+      {
+        datasets.map((ds) => (
+          <article class="download-card">
+            <div>
+              <h3>{ds.title}</h3>
+              <p>{ds.desc}</p>
+            </div>
+            <div class="download-actions">
+              <span class="card-meta" data-count-for={ds.id}>—</span>
+              <a class="btn-link" href={dataHref(ds.file)} download={ds.file}>Descargar</a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div class="card-head-text">
+        <h2 id="catalogo-heading">Catálogo</h2>
+        <p class="card-desc">
+          Seleccione una tabla, filtre los registros y haga clic en cualquier fila para ver el detalle completo.
+        </p>
+      </div>
+      <div id="datos-tabs" class="tab-strip" role="tablist" aria-label="Tablas temáticas">
+        {
+          datasets.map((ds, idx) => (
+            <button
+              type="button"
+              role="tab"
+              class="tab-btn"
+              id={`tab-datos-${ds.id}`}
+              aria-controls={`panel-datos-${ds.id}`}
+              data-tab={ds.id}
+              aria-selected={idx === 0 ? "true" : "false"}
+            >{ds.title}</button>
+          ))
+        }
+      </div>
+    </div>
+
+    <search>
+      <div class="filter-bar">
+        <div class="control-group" style="flex: 1 1 260px;">
+          <label for="datos-filter-input" class="visually-hidden">Filtrar tabla activa</label>
+          <input
+            id="datos-filter-input"
+            class="input-field"
+            type="search"
+            placeholder="Filtrar por ciudad, operador, aeropuerto o categoría..."
+            style="inline-size: 100%;"
+          />
+        </div>
+        <span class="card-meta" id="datos-rows-status" role="status"></span>
+      </div>
+    </search>
+
+    {
+      datasets.map((ds, idx) => (
+        <div
+          id={`panel-datos-${ds.id}`}
+          role="tabpanel"
+          data-panel={ds.id}
+          aria-labelledby={`tab-datos-${ds.id}`}
+          hidden={idx !== 0}
+        >
+          {idx === 0 && (
+            <div id="datos-table-wrapper" tabindex="0" role="region" aria-labelledby="catalogo-heading" class="table-wrapper">
+              <table id="datos-preview-table" class="editorial-table table-stack">
+                <caption id="datos-table-caption">Vista interactiva de la tabla seleccionada.</caption>
+                <thead id="datos-table-head"></thead>
+                <tbody id="datos-table-body"></tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      ))
+    }
+    <p id="datos-sort-status" class="visually-hidden" role="status"></p>
+  </section>
+
+  <dialog
+    id="row-detail-dialog"
+    class="editorial-dialog"
+    closedby="any"
+    aria-labelledby="row-detail-title"
+  >
+    <div class="dialog-head">
+      <h2 id="row-detail-title">Detalle</h2>
+      <button type="button" class="dialog-close" id="row-detail-close">Cerrar</button>
+    </div>
+    <div class="dialog-body">
+      <ul id="row-detail-list" class="detail-list"></ul>
+    </div>
+  </dialog>
+
+  <script>
+    import {
+      attachDialogLightDismiss,
+      createSortableHeader,
+      fetchText,
+      fmtInt,
+      initSortableTable,
+      initTablist,
+      normalizeText,
+      parseCsv,
+    } from "../lib/ui.js";
+
+    const DATASET_CONFIG: Record<string, { title: string; file: string; previewCols: string[]; numericCols: Set<string> }> = {
+      pasajes: {
+        title: "Pasajes",
+        file: "data/pasajes.csv",
+        previewCols: ["Modo", "Fecha de salida", "Origen", "Destino", "Operador", "Categoría", "Tarifa (BOB)"],
+        numericCols: new Set(["Escalas", "Tarifa (BOB)", "Tarifa mínima (BOB)", "Tarifa máxima (BOB)"]),
+      },
+      vuelos: {
+        title: "Vuelos",
+        file: "data/vuelos.csv",
+        previewCols: ["Aeropuerto", "Operación", "Vuelo", "Aerolínea", "Ruta", "Fecha y hora programada", "Estado"],
+        numericCols: new Set([]),
+      },
+      aereo: {
+        title: "Aéreo",
+        file: "data/tarifas_aereas.csv",
+        previewCols: [
+          "Ciudad de origen",
+          "Ciudad de destino",
+          "Tarifa máxima de referencia (BOB)",
+          "Derecho de uso de aeropuerto (BOB)",
+          "Valor total de referencia (BOB)",
+        ],
+        numericCols: new Set([
+          "Tarifa máxima de referencia (BOB)",
+          "Derecho de uso de aeropuerto (BOB)",
+          "Valor total de referencia (BOB)",
+        ]),
+      },
+      bandas: {
+        title: "Bandas",
+        file: "data/bandas_terrestres.csv",
+        previewCols: [
+          "Ciudad de origen",
+          "Ciudad de destino",
+          "Trazado",
+          "Normal máximo (BOB)",
+          "Semicama máximo (BOB)",
+          "Cama máximo (BOB)",
+        ],
+        numericCols: new Set([
+          "Normal mínimo (BOB)",
+          "Normal máximo (BOB)",
+          "Semicama mínimo (BOB)",
+          "Semicama máximo (BOB)",
+          "Cama mínimo (BOB)",
+          "Cama máximo (BOB)",
+        ]),
+      },
+    };
+
+    const cache = new Map<string, { headers: string[]; records: Array<Record<string, string>> }>();
+    let activeKey = "pasajes";
+
+    const tableEl = document.getElementById("datos-preview-table") as HTMLTableElement | null;
+    const filterInput = document.getElementById("datos-filter-input") as HTMLInputElement | null;
+    const statusEl = document.getElementById("datos-rows-status");
+    const captionEl = document.getElementById("datos-table-caption");
+    const sortStatusEl = document.getElementById("datos-sort-status");
+    const detailDialog = document.getElementById("row-detail-dialog") as HTMLDialogElement | null;
+    const detailList = document.getElementById("row-detail-list");
+    const detailClose = document.getElementById("row-detail-close");
+
+    if (detailDialog) {
+      attachDialogLightDismiss(detailDialog);
+      detailClose?.addEventListener("click", () => detailDialog.close());
+    }
+
+    function openRowDetail(headers: string[], record: Record<string, string>) {
+      if (!detailDialog || !detailList) return;
+      detailList.replaceChildren();
+      for (const h of headers) {
+        const li = document.createElement("li");
+        li.className = "detail-row";
+        const k = document.createElement("span");
+        k.className = "detail-key";
+        k.textContent = h;
+        const v = document.createElement("span");
+        v.className = "detail-val";
+        v.textContent = record[h] ? record[h] : "—";
+        li.append(k, v);
+        detailList.append(li);
+      }
+      if (!detailDialog.open) detailDialog.showModal();
+    }
+
+    async function loadDataset(key: string) {
+      if (cache.has(key)) return cache.get(key)!;
+      const cfg = DATASET_CONFIG[key];
+      const text = await fetchText(cfg.file);
+      const parsed = parseCsv(text);
+      cache.set(key, parsed);
+      const badge = document.querySelector(`[data-count-for="${key}"]`);
+      if (badge) badge.textContent = `${fmtInt(parsed.records.length)} filas`;
+      return parsed;
+    }
+
+    async function renderActiveTable() {
+      if (!tableEl) return;
+      const cfg = DATASET_CONFIG[activeKey];
+      const { headers, records } = await loadDataset(activeKey);
+      const cols = cfg.previewCols.filter((c) => headers.includes(c));
+      const q = normalizeText(filterInput?.value || "");
+
+      const filtered = q
+        ? records.filter((rec) =>
+            normalizeText(headers.map((h) => rec[h]).join(" ")).includes(q)
+          )
+        : records;
+
+      const shown = filtered.slice(0, 80);
+
+      if (captionEl) {
+        captionEl.textContent = `${cfg.title} — vista interactiva con encabezados en español.`;
+      }
+      if (statusEl) {
+        statusEl.textContent =
+          filtered.length > shown.length
+            ? `Mostrando ${fmtInt(shown.length)} de ${fmtInt(filtered.length)} registros`
+            : `${fmtInt(filtered.length)} registros`;
+      }
+
+      const colSpecs = cols.map((col) => ({
+        label: col,
+        type: cfg.numericCols.has(col) ? "number" : "text",
+      }));
+
+      const newHead = createSortableHeader("datos-preview-table", colSpecs);
+      newHead.id = "datos-table-head";
+      const oldHead = tableEl.tHead;
+      if (oldHead) oldHead.replaceWith(newHead);
+      else tableEl.prepend(newHead);
+
+      const tbody = document.getElementById("datos-table-body");
+      if (tbody) {
+        tbody.replaceChildren();
+        for (const rec of shown) {
+          const tr = document.createElement("tr");
+          tr.className = "is-clickable";
+          tr.tabIndex = 0;
+          tr.addEventListener("click", () => openRowDetail(headers, rec));
+          tr.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              openRowDetail(headers, rec);
+            }
+          });
+
+          cols.forEach((col, idx) => {
+            const rawVal = rec[col] ?? "";
+            const isNum = cfg.numericCols.has(col);
+            const cell = idx === 0 ? document.createElement("th") : document.createElement("td");
+            if (idx === 0) (cell as HTMLTableCellElement).scope = "row";
+            else cell.dataset.label = col;
+
+            if (isNum) {
+              cell.className = "num";
+              cell.dataset.value = rawVal;
+            }
+            cell.textContent = rawVal || "—";
+            tr.append(cell);
+          });
+
+          tbody.append(tr);
+        }
+      }
+
+      // Wire sortable behavior idempotently for newly built thead buttons
+      initSortableTable(tableEl, sortStatusEl);
+    }
+
+    async function init() {
+      const tableWrapper = document.getElementById("datos-table-wrapper");
+      const panels = Array.from(document.querySelectorAll<HTMLElement>('#datos-tabs ~ [role="tabpanel"], [role="tabpanel"][data-panel]'));
+
+      initTablist(document.getElementById("datos-tabs"), (tab: string) => {
+        activeKey = tab;
+        for (const panel of panels) {
+          const isActive = panel.dataset.panel === tab;
+          panel.hidden = !isActive;
+          if (isActive && tableWrapper && tableWrapper.parentElement !== panel) {
+            panel.append(tableWrapper);
+          }
+        }
+        if (filterInput) filterInput.value = "";
+        renderActiveTable();
+      });
+
+      filterInput?.addEventListener("input", () => {
+        renderActiveTable();
+      });
+
+      await Promise.all(Object.keys(DATASET_CONFIG).map((k) => loadDataset(k)));
+      await renderActiveTable();
+    }
+
+    init();
+  </script>
+</BaseLayout>

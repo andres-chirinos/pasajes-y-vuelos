@@ -1,0 +1,65 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "missingValues": [""],
+  "fields": [
+    {
+      "name": "origen_ciudad",
+      "type": "string",
+      "description": "Ciudad de origen del corredor interdepartamental en mayúsculas ASCII.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "destino_ciudad",
+      "type": "string",
+      "description": "Ciudad de destino del corredor interdepartamental en mayúsculas ASCII.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "detalle_ruta",
+      "type": "string",
+      "description": "Especificación de carretera (nueva o antigua) en corredores con doble trazado; vacío en el resto."
+    },
+    {
+      "name": "normal_min_bob",
+      "type": "integer",
+      "description": "Piso tarifario regulado por la ATT para servicio Normal en bolivianos (BOB).",
+      "constraints": { "required": true, "minimum": 1 }
+    },
+    {
+      "name": "normal_max_bob",
+      "type": "integer",
+      "description": "Techo tarifario regulado por la ATT para servicio Normal en bolivianos (BOB).",
+      "constraints": { "required": true, "minimum": 1 }
+    },
+    {
+      "name": "semicama_min_bob",
+      "type": "integer",
+      "description": "Piso tarifario regulado por la ATT para servicio Semicama en BOB; nulo en corredores no regulados.",
+      "constraints": { "minimum": 1 }
+    },
+    {
+      "name": "semicama_max_bob",
+      "type": "integer",
+      "description": "Techo tarifario regulado por la ATT para servicio Semicama en BOB; nulo en corredores no regulados.",
+      "constraints": { "minimum": 1 }
+    },
+    {
+      "name": "cama_min_bob",
+      "type": "integer",
+      "description": "Piso tarifario regulado por la ATT para servicio Cama en BOB; nulo en corredores no regulados.",
+      "constraints": { "minimum": 1 }
+    },
+    {
+      "name": "cama_max_bob",
+      "type": "integer",
+      "description": "Techo tarifario regulado por la ATT para servicio Cama en BOB; nulo en corredores no regulados.",
+      "constraints": { "minimum": 1 }
+    },
+    {
+      "name": "fuente_normativa",
+      "type": "string",
+      "description": "Resolución administrativa regulatoria de la ATT que fija la banda tarifaria.",
+      "constraints": { "required": true }
+    }
+  ]
+}

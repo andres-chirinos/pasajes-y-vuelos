@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-27T04:10:16Z",
+  "concept_id": "classifications/modos_transporte",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 309,
+        "profiled_at": "2026-12-27T04:10:16Z",
+        "row_count": 2
+      },
+      "target_ref": "classifications/data/modos_transporte.csv",
+      "target_sha256": "7adc7c44f559461d38cf350b9320826120b5a3931c3231f3d3e223ac3b622a64"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

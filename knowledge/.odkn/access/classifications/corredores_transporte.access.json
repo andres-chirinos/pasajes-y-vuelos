@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "classifications/corredores_transporte",
+  "resources": [
+    {
+      "id": "corredores_transporte_csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "classifications/data/corredores_transporte.csv",
+      "contract_ref": "classifications/corredores_transporte.schema.json",
+      "connector_id": "duckdb-csv",
+      "capabilities": [
+        "csv-read",
+        "sql-query"
+      ],
+      "max_bytes_hint": 65536
+    }
+  ]
+}

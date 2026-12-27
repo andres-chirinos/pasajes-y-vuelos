@@ -1,0 +1,187 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "missingValues": [""],
+  "fields": [
+    {
+      "name": "fecha_consulta",
+      "type": "string",
+      "description": "Marca temporal de consulta al tablero FIDS de NAABOL (YYYY-MM-DD HH:MM:SS, hora local Bolivia UTC-4).",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "AEROPUERTO",
+      "type": "string",
+      "description": "Etiqueta cruda del aeropuerto devuelta por el tablero FIDS de NAABOL.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "TIPO_OPERACION",
+      "type": "string",
+      "description": "Tipo de operación aérea reportada: S (Salida) o L (Llegada).",
+      "constraints": { "required": true, "enum": ["S", "L"] }
+    },
+    {
+      "name": "FECHA_HORA_FORMAT",
+      "type": "string",
+      "description": "Fecha y hora programada formateada por NAABOL (YYYY-MM-DD HH:MM:SS)."
+    },
+    {
+      "name": "FECHA",
+      "type": "string",
+      "description": "Fecha operativa cruda del itinerario reportada por NAABOL."
+    },
+    {
+      "name": "FECHA_HORA",
+      "type": "string",
+      "description": "Fecha y hora cruda del itinerario con milisegundos."
+    },
+    {
+      "name": "NRO_VUELO",
+      "type": "string",
+      "description": "Código alfanumérico de vuelo reportado por la aerolínea en NAABOL."
+    },
+    {
+      "name": "NOMBRE_AEROLINEA",
+      "type": "string",
+      "description": "Nombre crudo de la aerolínea en el tablero FIDS."
+    },
+    {
+      "name": "ID_EMPRESA",
+      "type": "string",
+      "description": "Identificador alfanumérico de empresa asignado por NAABOL (preserva ceros a la izquierda)."
+    },
+    {
+      "name": "RUTA0",
+      "type": "string",
+      "description": "Cadena cruda de origen/destino devuelta por NAABOL sin limpiar espacios múltiples."
+    },
+    {
+      "name": "HORA_ESTIMADA",
+      "type": "string",
+      "description": "Hora estimada de operación (HH:MM)."
+    },
+    {
+      "name": "HORA_REAL",
+      "type": "string",
+      "description": "Hora real registrada de despegue o arribo (HH:MM), cuando está informada."
+    },
+    {
+      "name": "NRO_PUERTA",
+      "type": "string",
+      "description": "Identificador de puerta o mostrador asignado en terminal."
+    },
+    {
+      "name": "OBSERVACION",
+      "type": "string",
+      "description": "Estado operativo crudo en español reportado por NAABOL."
+    },
+    {
+      "name": "OBSERVACION_INGLES",
+      "type": "string",
+      "description": "Estado operativo crudo en inglés reportado por NAABOL."
+    },
+    {
+      "name": "COD_COMENTARIO",
+      "type": "string",
+      "description": "Código de comentario operativo interno de NAABOL."
+    },
+    {
+      "name": "IDDW_ITINERARIO",
+      "type": "string",
+      "description": "Identificador de itinerario en el almacén de datos de NAABOL."
+    },
+    {
+      "name": "ID_ITINERARIO",
+      "type": "string",
+      "description": "Identificador operativo de itinerario NAABOL."
+    },
+    {
+      "name": "CORRELATIVO",
+      "type": "string",
+      "description": "Número correlativo de registro FIDS en NAABOL."
+    },
+    {
+      "name": "aeropuerto_canonico",
+      "type": "string",
+      "description": "Nombre oficial canónico del aeropuerto consultado."
+    },
+    {
+      "name": "aeropuerto_iata",
+      "type": "string",
+      "description": "Código IATA de tres letras del aeropuerto informante.",
+      "constraints": { "pattern": "^[A-Z]{3}$" }
+    },
+    {
+      "name": "codigo_ine_aeropuerto",
+      "type": "string",
+      "description": "Código INE-DPA de dos dígitos (01-09) del departamento del aeropuerto informante.",
+      "constraints": { "pattern": "^0[1-9]$" }
+    },
+    {
+      "name": "ruta_raw",
+      "type": "string",
+      "description": "Cadena RUTA0 con espacios múltiples colapsados preservando el topónimo fuente."
+    },
+    {
+      "name": "codigo_ine_origen",
+      "type": "string",
+      "description": "Código INE-DPA (01-09) del departamento de origen; vacío en llegadas en cuarentena 1:0.",
+      "constraints": { "pattern": "^0[1-9]$" }
+    },
+    {
+      "name": "codigo_ine_destino",
+      "type": "string",
+      "description": "Código INE-DPA (01-09) del departamento de destino; vacío en salidas en cuarentena 1:0.",
+      "constraints": { "pattern": "^0[1-9]$" }
+    },
+    {
+      "name": "estado_normalizado",
+      "type": "string",
+      "description": "Estado operativo normalizado conforme a la clasificación estados_vuelo_naabol.",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "SIN_ESTADO",
+          "EN_HORARIO",
+          "PRE_EMBARQUE",
+          "ABORDANDO",
+          "CONFIRMADO",
+          "EN_TIERRA",
+          "APROXIMADO",
+          "DEMORADO",
+          "CANCELADO",
+          "DESPEGADO",
+          "OTRO"
+        ]
+      }
+    },
+    {
+      "name": "aerolinea_normalizada",
+      "type": "string",
+      "description": "Nombre unificado en mayúsculas de la aerolínea tras resolver alias conocidos."
+    },
+    {
+      "name": "es_cuarentena",
+      "type": "boolean",
+      "description": "Indicador booleano que señala si la operación quedó en cuarentena 1:0 sin destino/origen nacional mapeado.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "motivo_cuarentena",
+      "type": "string",
+      "description": "Motivo explícito de cuarentena 1:0 cuando es_cuarentena es verdadero.",
+      "constraints": {
+        "enum": [
+          "ruta_vacia",
+          "dummy_operacion",
+          "destino_internacional",
+          "ruta_multitramo",
+          "pista_privada_no_catalogada",
+          "aeropuerto_no_catalogado",
+          "tipo_operacion_invalido",
+          "ruta_no_catalogada"
+        ]
+      }
+    }
+  ]
+}

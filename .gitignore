@@ -2,29 +2,48 @@
 __pycache__/
 *.py[cod]
 *$py.class
+*.egg-info/
+build/
+dist/
 
 # Caches and environments
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
 .env
+.env.*
 .venv/
 env/
 venv/
 
-# Raw network captures
+# Raw network captures & scratch outputs
 *.har
-
-# Extracted data files and temporary files
-data/*
-!data/.gitkeep
-*.parquet
-*.csv
 *.xlsx
 *.part
-docs/*.json
+*.odkn.tar.gz
 
-# Quarto build outputs
+# Raw & legacy intermediate data files (keep data/reference/ and data/processed/ tracked)
+data/raw/
+data/vuelos_*.csv
+data/vuelos_*.parquet
+data/condensed_*.csv
+data/condensed_*.json
+
+# Dashboard generated & build outputs (Astro 5 / Node / Playwright)
+dashboard/public/data/
+dashboard/dist/
+dashboard/node_modules/
+dashboard/.astro/
+dashboard/test-results/
+dashboard/playwright-report/
+
+# Legacy Quarto & docs artifacts (safe to keep ignored during migration)
+docs/*.json
 /.quarto/
 /_site/
 **/*.quarto_ipynb
 dashboard.html
 dashboard_files/
+
+# Local agent workspaces
+.agents/

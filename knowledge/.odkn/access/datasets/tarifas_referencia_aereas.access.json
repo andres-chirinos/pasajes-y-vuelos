@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "datasets/tarifas_referencia_aereas",
+  "resources": [
+    {
+      "id": "tarifas_referencia_aereas_csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datasets/data/tarifas_referencia_aereas.csv",
+      "contract_ref": "datasets/tarifas_referencia_aereas.schema.json",
+      "connector_id": "duckdb-csv",
+      "capabilities": [
+        "csv-read",
+        "sql-query"
+      ],
+      "max_bytes_hint": 65536
+    }
+  ]
+}

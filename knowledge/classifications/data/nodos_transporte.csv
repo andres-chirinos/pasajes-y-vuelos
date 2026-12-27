@@ -1,0 +1,23 @@
+nodo_id,tipo_nodo,iata,nombre_canonico,ciudad,codigo_ine_departamento,departamento,corredor,latitud,longitud
+la_paz,aeropuerto,LPB,La Paz,La Paz,02,La Paz,TRONCAL,-16.500,-68.150
+el_alto,terminal,,El Alto,El Alto,02,La Paz,TRONCAL,-16.513,-68.192
+santa_cruz,aeropuerto,VVI,Santa Cruz,Santa Cruz,07,Santa Cruz,TRONCAL,-17.800,-63.180
+cochabamba,aeropuerto,CBB,Cochabamba,Cochabamba,03,Cochabamba,TRONCAL,-17.389,-66.160
+sucre,aeropuerto,SRE,Sucre,Sucre,01,Chuquisaca,SUR,-19.033,-65.262
+tarija,aeropuerto,TJA,Tarija,Tarija,06,Tarija,SUR,-21.535,-64.729
+oruro,aeropuerto,ORU,Oruro,Oruro,04,Oruro,SUR,-17.964,-67.106
+potosi,aeropuerto,POI,Potosí,Potosí,05,Potosí,SUR,-19.583,-65.753
+trinidad,aeropuerto,TDD,Trinidad,Trinidad,08,Beni,NORTE,-14.833,-64.900
+cobija,aeropuerto,CIJ,Cobija,Cobija,09,Pando,NORTE,-11.026,-68.769
+uyuni,aeropuerto,UYU,Uyuni,Uyuni,05,Potosí,SUR,-20.459,-66.825
+riberalta,aeropuerto,RIB,Riberalta,Riberalta,08,Beni,NORTE,-11.006,-66.064
+guayaramerin,aeropuerto,GYA,Guayaramerín,Guayaramerín,08,Beni,NORTE,-10.836,-65.357
+rurrenabaque,aeropuerto,RBQ,Rurrenabaque,Rurrenabaque,08,Beni,NORTE,-14.442,-67.527
+puerto_suarez,aeropuerto,PSZ,Puerto Suárez,Puerto Suárez,07,Santa Cruz,FRONTERA,-18.966,-57.797
+yacuiba,aeropuerto,BYC,Yacuiba,Yacuiba,06,Tarija,FRONTERA,-22.016,-63.677
+villazon,terminal,,Villazón,Villazón,05,Potosí,FRONTERA,-22.091,-65.596
+camargo,terminal,,Camargo,Camargo,01,Chuquisaca,SUR,-20.640,-65.200
+desaguadero,terminal,,Desaguadero,Desaguadero,02,La Paz,FRONTERA,-16.566,-69.041
+llallagua,terminal,,Llallagua,Llallagua,05,Potosí,SUR,-18.424,-66.584
+puerto_quijarro,terminal,,Puerto Quijarro,Puerto Quijarro,07,Santa Cruz,FRONTERA,-19.005,-57.717
+san_ignacio_de_velasco,terminal,,San Ignacio de Velasco,San Ignacio de Velasco,07,Santa Cruz,FRONTERA,-16.373,-60.960
