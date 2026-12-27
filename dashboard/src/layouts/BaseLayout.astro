@@ -1,0 +1,242 @@
+---
+import "@fontsource/source-serif-4/600.css";
+import "@fontsource/source-serif-4/700.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  eyebrow: string;
+  subtitle: string;
+  source?: string;
+  active: "resumen" | "territorio" | "tarifas" | "vuelos" | "datos";
+}
+
+const {
+  title,
+  eyebrow,
+  subtitle,
+  source = "NAABOL · ATT · DGAC · TodoPasaje",
+  active,
+} = Astro.props;
+
+const rawBase = (import.meta.env.BASE_URL || "/").trim() || "/";
+const withLead = rawBase.startsWith("/") ? rawBase : `/${rawBase}`;
+const base = withLead.endsWith("/") ? withLead : `${withLead}/`;
+const href = (path: string) => `${base}${path}`;
+
+const primaryNav = [
+  { id: "resumen", label: "Resumen", path: "" },
+  { id: "territorio", label: "Territorio", path: "territorio/" },
+  { id: "tarifas", label: "Tarifas", path: "tarifas/" },
+  { id: "vuelos", label: "Vuelos", path: "vuelos/" },
+] as const;
+
+const faviconSvg =
+  "data:image/svg+xml," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="#1D4E6E"/><text x="16" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="700" fill="#FAFAF8">M</text></svg>'
+  );
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} — Movilidad</title>
+    <meta name="description" content={subtitle} />
+    <link rel="icon" type="image/svg+xml" href={faviconSvg} />
+  </head>
+  <body data-base={base}>
+    <a href="#contenido" class="skip-link visually-hidden-focusable">Ir al contenido</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href={href("")}>Movilidad</a>
+
+        <nav class="nav-links" aria-label="Principal">
+          {
+            primaryNav.map((item) => (
+              <a
+                class="nav-link"
+                href={href(item.path)}
+                aria-current={active === item.id ? "page" : undefined}
+              >{item.label}</a>
+            ))
+          }
+          <span class="nav-divider" aria-hidden="true"></span>
+          <a
+            class="nav-link"
+            href={href("datos/")}
+            aria-current={active === "datos" ? "page" : undefined}
+          >Datos</a>
+        </nav>
+
+        <button type="button" id="open-search-btn" class="nav-action">
+          <span>Buscar</span>
+          <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+        </button>
+      </div>
+    </header>
+
+    <main id="contenido" class="page-main">
+      <section class="page-header">
+        <div class="page-header-text">
+          <p class="page-eyebrow">{eyebrow}</p>
+          <h1>{title}</h1>
+          <p class="page-subtitle">{subtitle}</p>
+        </div>
+        <span class="source-pill">Fuente: {source}</span>
+      </section>
+
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Fuentes oficiales: NAABOL, ATT, DGAC y TodoPasaje · Datos abiertos de transporte en Bolivia</span>
+        <a href="https://github.com/andres-chirinos/pasajes-y-vuelos" rel="noopener noreferrer">Repositorio abierto</a>
+      </div>
+    </footer>
+
+    <dialog
+      id="search-dialog"
+      class="editorial-dialog"
+      closedby="any"
+      aria-labelledby="search-dialog-title"
+    >
+      <div class="dialog-head">
+        <h2 id="search-dialog-title">Buscar</h2>
+        <button type="button" class="dialog-close" data-close-dialog>Cerrar</button>
+      </div>
+      <div class="dialog-body">
+        <search>
+          <label for="global-search-input" class="visually-hidden">
+            Buscar rutas, departamentos, aeropuertos u operadores
+          </label>
+          <input
+            id="global-search-input"
+            class="search-input-full"
+            type="search"
+            placeholder="Ciudad, departamento, ruta u operador..."
+            autocomplete="off"
+            autofocus
+          />
+        </search>
+        <p id="search-status" class="card-meta" style="margin-block: 0.65rem 0;" role="status"></p>
+        <ul id="search-results" class="search-results"></ul>
+      </div>
+    </dialog>
+
+    <script>
+      import { attachDialogLightDismiss, fetchJson, getBasePath, normalizeText } from "../lib/ui.js";
+
+      const dialog = document.getElementById("search-dialog") as HTMLDialogElement | null;
+      const openBtn = document.getElementById("open-search-btn");
+      const input = document.getElementById("global-search-input") as HTMLInputElement | null;
+      const resultsList = document.getElementById("search-results");
+      const statusEl = document.getElementById("search-status");
+
+      let indexPromise: Promise<Array<{ tipo: string; titulo: string; subtitulo: string; url: string; meta: string }>> | null = null;
+      const base = getBasePath();
+
+      function loadIndex() {
+        if (!indexPromise) {
+          indexPromise = fetchJson("data/search_index.json").catch(() => []);
+        }
+        return indexPromise;
+      }
+
+      async function renderResults(query: string) {
+        if (!resultsList || !statusEl) return;
+        const items = await loadIndex();
+        const q = normalizeText(query);
+        const matches = q
+          ? items.filter((item) => {
+              const hay = normalizeText(`${item.titulo} ${item.subtitulo} ${item.tipo} ${item.meta}`);
+              return hay.includes(q);
+            })
+          : items.slice(0, 8);
+
+        const shown = matches.slice(0, 12);
+        resultsList.replaceChildren();
+
+        if (shown.length === 0) {
+          statusEl.textContent = "Sin coincidencias para esta búsqueda.";
+          return;
+        }
+
+        statusEl.textContent = q
+          ? `${matches.length} coincidencias encontradas.`
+          : "Accesos rápidos a departamentos, rutas y operadores.";
+
+        for (const item of shown) {
+          const li = document.createElement("li");
+          const link = document.createElement("a");
+          link.className = "search-result-link";
+          link.href = `${base}${item.url}`;
+
+          const left = document.createElement("div");
+          const titleSpan = document.createElement("span");
+          titleSpan.className = "search-result-title";
+          titleSpan.textContent = item.titulo;
+
+          const subSpan = document.createElement("span");
+          subSpan.className = "search-result-sub";
+          subSpan.textContent = item.subtitulo;
+
+          left.append(titleSpan, subSpan);
+
+          const badge = document.createElement("span");
+          badge.className = "pill pill--muted";
+          badge.textContent = item.tipo;
+
+          link.append(left, badge);
+          li.append(link);
+          resultsList.append(li);
+        }
+      }
+
+      function openSearch() {
+        if (!dialog) return;
+        if (!dialog.open) {
+          dialog.showModal();
+        }
+        if (input) {
+          input.focus();
+          renderResults(input.value);
+        }
+      }
+
+      if (dialog) {
+        attachDialogLightDismiss(dialog);
+        dialog.querySelectorAll("[data-close-dialog]").forEach((btn) => {
+          btn.addEventListener("click", () => dialog.close());
+        });
+        dialog.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && dialog.open) {
+            event.preventDefault();
+            dialog.close();
+          }
+        });
+      }
+
+      openBtn?.addEventListener("click", openSearch);
+      input?.addEventListener("input", () => renderResults(input.value));
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+        if (document.querySelector("dialog[open]")) return;
+        const target = event.target as HTMLElement | null;
+        if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable)) {
+          return;
+        }
+        event.preventDefault();
+        openSearch();
+      });
+    </script>
+  </body>
+</html>
