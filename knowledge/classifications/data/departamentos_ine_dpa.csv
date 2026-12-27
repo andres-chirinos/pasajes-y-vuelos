@@ -1,0 +1,10 @@
+codigo_ine,departamento,capital,sigla,valid_from,valid_to
+01,Chuquisaca,Sucre,BO-H,2012-01-01,
+02,La Paz,La Paz,BO-L,2012-01-01,
+03,Cochabamba,Cochabamba,BO-C,2012-01-01,
+04,Oruro,Oruro,BO-O,2012-01-01,
+05,Potosí,Potosí,BO-P,2012-01-01,
+06,Tarija,Tarija,BO-T,2012-01-01,
+07,Santa Cruz,Santa Cruz de la Sierra,BO-S,2012-01-01,
+08,Beni,Trinidad,BO-B,2012-01-01,
+09,Pando,Cobija,BO-N,2012-01-01,

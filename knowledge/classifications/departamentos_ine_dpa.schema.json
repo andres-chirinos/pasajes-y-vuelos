@@ -1,0 +1,42 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "missingValues": [""],
+  "primaryKey": "codigo_ine",
+  "fields": [
+    {
+      "name": "codigo_ine",
+      "type": "string",
+      "description": "Código oficial INE-DPA de dos dígitos del departamento (01 a 09).",
+      "constraints": { "required": true, "pattern": "^0[1-9]$" }
+    },
+    {
+      "name": "departamento",
+      "type": "string",
+      "description": "Nombre oficial del departamento en español.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "capital",
+      "type": "string",
+      "description": "Ciudad capital del departamento.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "sigla",
+      "type": "string",
+      "description": "Sigla departamental estándar ISO 3166-2:BO.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "valid_from",
+      "type": "string",
+      "description": "Inicio del intervalo semiabierto de vigencia [valid_from, valid_to).",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "valid_to",
+      "type": "string",
+      "description": "Fin exclusivo de vigencia; vacío indica vigencia abierta."
+    }
+  ]
+}

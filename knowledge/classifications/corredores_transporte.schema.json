@@ -1,0 +1,42 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "missingValues": [""],
+  "primaryKey": "codigo",
+  "fields": [
+    {
+      "name": "codigo",
+      "type": "string",
+      "description": "Código canónico del corredor territorial de transporte.",
+      "constraints": { "required": true, "enum": ["TRONCAL", "SUR", "NORTE", "FRONTERA"] }
+    },
+    {
+      "name": "nombre",
+      "type": "string",
+      "description": "Nombre legible en español del corredor.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "prioridad_asignacion",
+      "type": "integer",
+      "description": "Prioridad simétrica al asignar corredor a un par origen-destino (1 = máxima prioridad).",
+      "constraints": { "required": true, "minimum": 1, "maximum": 4 }
+    },
+    {
+      "name": "descripcion",
+      "type": "string",
+      "description": "Cobertura geográfica y nodos característicos del corredor.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "valid_from",
+      "type": "string",
+      "description": "Inicio de vigencia ISO YYYY-MM-DD.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "valid_to",
+      "type": "string",
+      "description": "Fin exclusivo de vigencia; vacío indica vigencia abierta."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "datasets/vuelos_fids",
+  "resources": [
+    {
+      "id": "vuelos_fids_csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datasets/data/vuelos_fids.csv",
+      "contract_ref": "datasets/vuelos_fids.schema.json",
+      "connector_id": "duckdb-csv",
+      "capabilities": [
+        "csv-read",
+        "sql-query"
+      ],
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

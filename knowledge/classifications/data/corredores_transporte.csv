@@ -1,0 +1,5 @@
+codigo,nombre,prioridad_asignacion,descripcion,valid_from,valid_to
+FRONTERA,Corredor Frontera,1,"Rutas que conectan nodos fronterizos (Yacuiba, Puerto Suárez, Villazón, Desaguadero, Puerto Quijarro y San Ignacio de Velasco).",2025-01-01,
+NORTE,Corredor Norte y Amazonía,2,"Rutas que conectan nodos amazónicos y del norte (Trinidad, Riberalta, Rurrenabaque, Guayaramerín y Cobija).",2025-01-01,
+SUR,Corredor Sur y Altiplano,3,"Rutas que conectan nodos del sur y altiplano (Sucre, Camargo, Oruro, Potosí, Uyuni, Llallagua y Tarija).",2025-01-01,
+TRONCAL,Eje Troncal,4,"Rutas cuyos dos extremos pertenecen al eje central metropolitano (La Paz, El Alto, Cochabamba y Santa Cruz).",2025-01-01,

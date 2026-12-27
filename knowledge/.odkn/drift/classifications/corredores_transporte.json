@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-27T04:10:16Z",
+  "concept_id": "classifications/corredores_transporte",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 695,
+        "profiled_at": "2026-12-27T04:10:16Z",
+        "row_count": 4
+      },
+      "target_ref": "classifications/data/corredores_transporte.csv",
+      "target_sha256": "fd1a3ac7b9904500e7d0dc60b1b39e09fc3b9bf4a9d590b1653be169aca25b4d"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

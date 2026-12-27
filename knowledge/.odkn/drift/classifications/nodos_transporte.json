@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-27T04:10:16Z",
+  "concept_id": "classifications/nodos_transporte",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 1813,
+        "profiled_at": "2026-12-27T04:10:16Z",
+        "row_count": 22
+      },
+      "target_ref": "classifications/data/nodos_transporte.csv",
+      "target_sha256": "15560ee6e77dc0606e53ca2524c1ab671826c3e434b139a81695e06bf65b1193"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

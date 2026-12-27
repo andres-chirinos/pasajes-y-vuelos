@@ -1,0 +1,158 @@
+source_code,target_code,valid_from,valid_to,cardinality,rule_ref
+SRE,01,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Sucre,01,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+SUCRE,01,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Alcantarí,01,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+ALCANTARI,01,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Aeropuerto Internacional Alcantarí,01,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Camargo,01,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+CAMARGO,01,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+LPB,02,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+La Paz,02,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+LA PAZ,02,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+El ALTo,02,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+El Alto,02,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+EL ALTO,02,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Aeropuerto Internacional El Alto,02,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Desaguadero,02,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+DESAGUADERO,02,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+CBB,03,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Cochabamba,03,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+COCHABAMBA,03,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Jorge Wilstermann,03,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+JORGE WILSTERMANN,03,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Aeropuerto Internacional Jorge Wilstermann,03,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+ORU,04,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Oruro,04,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+ORURO,04,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Juan Mendoza,04,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+JUAN MENDOZA,04,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Aeropuerto Internacional Juan Mendoza,04,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+POI,05,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Potosi,05,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+POTOSI,05,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Potosí,05,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Aeropuerto Capitán Nicolás Rojas,05,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+UYU,05,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Uyuni,05,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+UYUNI,05,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Joya Andina,05,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Aeropuerto Joya Andina,05,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Villazón,05,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Villazon,05,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+VILLAZON,05,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Llallagua,05,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+LLALLAGUA,05,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+TJA,06,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Tarija,06,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+TARIJA,06,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Aeropuerto Capitán Oriel Lea Plaza,06,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+BYC,06,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Yacuiba,06,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+YACUIBA,06,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Aeropuerto de Yacuiba,06,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+VVI,07,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Santa Cruz,07,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+SANTA CRUZ,07,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Santa Cruz de la Sierra,07,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+SANTA CRUZ DE LA SIERRA,07,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Viru Viru,07,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+VIRU VIRU,07,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Aeropuerto Internacional Viru Viru,07,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+PSZ,07,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Puerto Suárez,07,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Puerto Suarez,07,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+PUERTO SUAREZ,07,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Aeropuerto Capitán Av. Salvador Ogaya G.,07,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Puerto Quijarro,07,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+PUERTO QUIJARRO,07,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+San Ignacio de Velasco,07,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+SAN IGNACIO DE VELASCO,07,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+TDD,08,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Trinidad,08,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+TRINIDAD,08,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Aeropuerto Teniente Jorge Henrich Arauz,08,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+RIB,08,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Riberalta,08,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+RIBERALTA,08,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Aeropuerto Capitán Selin Zeitun López,08,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+RBQ,08,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Rurrenabaque,08,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+RURRENABAQUE,08,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Aeropuerto de Rurrenabaque,08,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+GYA,08,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Guayamerin,08,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+GUAYAMERIN,08,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Guayaramerín,08,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Guayaramerin,08,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+GUAYARAMERIN,08,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Aeropuerto Capitán de Av. Emilio Beltrán,08,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+CIJ,09,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Cobija,09,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+COBIJA,09,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+Aeropuerto Capitán Aníbal Arab Fadul,09,2025-01-01,,N:1,/rules/normalizacion_toponimos_naabol.md
+ASUNCION,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+BOGOTA,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+BOGOTA - EL DORADO,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+BUENOS AIRES,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+BUENOS AIRES - EZEIZA,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+CARACAS,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+CORDOBA,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+CUIABA,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+CUSCO,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+CUZCO,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+GUAYAQUIL,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+IQUIQUE,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+LIMA,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+MADRID,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+MENDOZA,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+MEXICO,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+MIAMI,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+MONTEVIDEO,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+PANAMA,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+PANAMA - TOCUMEN,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+PUNTA DEL ESTE,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+QUITO,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+RIO DE JANEIRO,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+SANTIAGO,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+SANTIAGO - ARTURO MERINO BENITEZ,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+SANTIAGO DE CHILE,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+SAO PAULO,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+SAO PAULO - GUARULHOS,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+AEP,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+ASU,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+BOG,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+CGB,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+COR,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+CUN,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+CUZ,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+EZE,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+GIG,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+GRU,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+IQQ,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+LIM,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+MAD,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+MDZ,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+MEX,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+MIA,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+MVD,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+PDP,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+PTY,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+SCL,,2025-01-01,,1:0,/rules/cuarentena_destinos_internacionales.md
+000,,2025-01-01,,1:0,/rules/cuarentena_registros_no_mapeados.md
+TOLDOS,,2025-01-01,,1:0,/rules/cuarentena_registros_no_mapeados.md
+ASUNCION - BUENOS AIRES - SAO PAULO - IQUIQUE - SANTA CRUZ,,2025-01-01,,1:0,/rules/cuarentena_registros_no_mapeados.md
+ASUNCION - SANTA CRUZ,,2025-01-01,,1:0,/rules/cuarentena_registros_no_mapeados.md
+ASUNCION - SAO PAULO - BUENOS AIRES - SANTA CRUZ,,2025-01-01,,1:0,/rules/cuarentena_registros_no_mapeados.md
+ASUNCION - SAO PAULO - SANTIAGO DE CHILE - SANTA CRUZ,,2025-01-01,,1:0,/rules/cuarentena_registros_no_mapeados.md
+BUENOS AIRES - SANTA CRUZ,,2025-01-01,,1:0,/rules/cuarentena_registros_no_mapeados.md
+COCHABAMBA - LA PAZ - SANTA CRUZ - SUCRE - TARIJA,,2025-01-01,,1:0,/rules/cuarentena_registros_no_mapeados.md
+COCHABAMBA - SUCRE - TARIJA,,2025-01-01,,1:0,/rules/cuarentena_registros_no_mapeados.md
+MIAMI - SANTA CRUZ,,2025-01-01,,1:0,/rules/cuarentena_registros_no_mapeados.md
+SANTA CRUZ - LIMA - MADRID,,2025-01-01,,1:0,/rules/cuarentena_registros_no_mapeados.md
+SANTA CRUZ - SUCRE - TARIJA,,2025-01-01,,1:0,/rules/cuarentena_registros_no_mapeados.md
+SANTIAGO DE CHILE - LIMA - SANTA CRUZ,,2025-01-01,,1:0,/rules/cuarentena_registros_no_mapeados.md
+SAO PAULO - SANTA CRUZ,,2025-01-01,,1:0,/rules/cuarentena_registros_no_mapeados.md
+SAO PAULO - SANTIAGO DE CHILE - SANTA CRUZ,,2025-01-01,,1:0,/rules/cuarentena_registros_no_mapeados.md
+TRINIDAD - COCHABAMBA,,2025-01-01,,1:0,/rules/cuarentena_registros_no_mapeados.md
+TRINIDAD - TARIJA - SUCRE - COCHABAMBA,,2025-01-01,,1:0,/rules/cuarentena_registros_no_mapeados.md

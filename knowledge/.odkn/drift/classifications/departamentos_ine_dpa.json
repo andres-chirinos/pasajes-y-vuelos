@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-27T04:10:16Z",
+  "concept_id": "classifications/departamentos_ine_dpa",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 395,
+        "profiled_at": "2026-12-27T04:10:16Z",
+        "row_count": 9
+      },
+      "target_ref": "classifications/data/departamentos_ine_dpa.csv",
+      "target_sha256": "57925b1fd3262b39982aec9aacbf4154d2b83cd88e8379219a027b2af404ea40"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

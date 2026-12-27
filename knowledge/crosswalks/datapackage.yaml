@@ -1,0 +1,15 @@
+$schema: "https://datapackage.org/profiles/2.0/datapackage.json"
+name: "pasajes-y-vuelos-crosswalks"
+title: "Correspondencias XKOS de Pasajes y Vuelos de Bolivia"
+description: "Tablas de correspondencia direccional entre topónimos y códigos de transporte y la División Político-Administrativa INE-DPA."
+licenses:
+  - name: "CC-BY-4.0"
+    path: "https://creativecommons.org/licenses/by/4.0/"
+resources:
+  - name: "toponimos_transporte_a_ine_dpa"
+    title: "Topónimos y códigos de transporte hacia departamentos INE-DPA"
+    path: "data/toponimos_transporte_a_ine_dpa.csv"
+    format: "csv"
+    mediatype: "text/csv"
+    encoding: "utf-8"
+    schema: "toponimos_transporte_a_ine_dpa.schema.json"

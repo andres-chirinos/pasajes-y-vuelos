@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-27T04:10:16Z",
+  "concept_id": "datasets/tarifas_referencia_aereas",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 2909,
+        "profiled_at": "2026-12-27T04:10:16Z",
+        "row_count": 44
+      },
+      "target_ref": "datasets/data/tarifas_referencia_aereas.csv",
+      "target_sha256": "b06e9bb0e01ea0eafb01ea2a4a302b49eaedcc7036087c111bcb01488aa66d14"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "missingValues": [""],
+  "primaryKey": ["origen_iata", "destino_iata"],
+  "fields": [
+    {
+      "name": "origen_iata",
+      "type": "string",
+      "description": "Código IATA de tres letras del aeropuerto de origen.",
+      "constraints": { "required": true, "pattern": "^[A-Z]{3}$" }
+    },
+    {
+      "name": "destino_iata",
+      "type": "string",
+      "description": "Código IATA de tres letras del aeropuerto de destino.",
+      "constraints": { "required": true, "pattern": "^[A-Z]{3}$" }
+    },
+    {
+      "name": "origen_ciudad",
+      "type": "string",
+      "description": "Nombre de la ciudad de origen del tramo aéreo regulado.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "destino_ciudad",
+      "type": "string",
+      "description": "Nombre de la ciudad de destino del tramo aéreo regulado.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "tmr_bob",
+      "type": "number",
+      "description": "Tarifa Máxima de Referencia regulada por tramo directo en bolivianos (BOB).",
+      "constraints": { "required": true, "minimum": 0 }
+    },
+    {
+      "name": "dua_bob",
+      "type": "number",
+      "description": "Derecho de Uso de Aeropuerto (DUA) nacional en bolivianos (BOB).",
+      "constraints": { "required": true, "minimum": 0 }
+    },
+    {
+      "name": "valor_billete_bob",
+      "type": "number",
+      "description": "Valor total de referencia del billete (tmr_bob + dua_bob) en bolivianos (BOB).",
+      "constraints": { "required": true, "minimum": 0 }
+    },
+    {
+      "name": "fuente_normativa",
+      "type": "string",
+      "description": "Referencia normativa oficial del cuadro tarifario aéreo.",
+      "constraints": { "required": true }
+    }
+  ]
+}
