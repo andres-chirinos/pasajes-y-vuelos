@@ -1,0 +1,16 @@
+iata,nombre_aeropuerto,nombre_consulta_naabol,ciudad,codigo_ine_departamento,departamento,corredor,latitud,longitud,activo_fids,en_tmr_dgac
+LPB,Aeropuerto Internacional El Alto,El ALTo,La Paz,02,La Paz,TRONCAL,-16.513,-68.192,true,true
+VVI,Aeropuerto Internacional Viru Viru,Viru Viru,Santa Cruz,07,Santa Cruz,TRONCAL,-17.644,-63.135,true,true
+CBB,Aeropuerto Internacional Jorge Wilstermann,Jorge Wilstermann,Cochabamba,03,Cochabamba,TRONCAL,-17.421,-66.177,true,true
+SRE,Aeropuerto Internacional Alcantarí,Sucre,Sucre,01,Chuquisaca,SUR,-19.267,-65.143,true,true
+TJA,Aeropuerto Capitán Oriel Lea Plaza,Tarija,Tarija,06,Tarija,SUR,-21.555,-64.704,true,true
+TDD,Aeropuerto Teniente Jorge Henrich Arauz,Trinidad,Trinidad,08,Beni,NORTE,-14.819,-64.918,true,true
+UYU,Aeropuerto Joya Andina,Uyuni,Uyuni,05,Potosí,SUR,-20.450,-66.836,true,true
+ORU,Aeropuerto Internacional Juan Mendoza,Oruro,Oruro,04,Oruro,SUR,-17.962,-67.076,true,true
+POI,Aeropuerto Capitán Nicolás Rojas,Potosi,Potosí,05,Potosí,SUR,-19.543,-65.723,true,false
+CIJ,Aeropuerto Capitán Aníbal Arab Fadul,Cobija,Cobija,09,Pando,NORTE,-11.040,-68.782,true,true
+RIB,Aeropuerto Capitán Selin Zeitun López,Riberalta,Riberalta,08,Beni,NORTE,-10.999,-66.074,true,true
+RBQ,Aeropuerto de Rurrenabaque,Rurrenabaque,Rurrenabaque,08,Beni,NORTE,-14.442,-67.527,true,true
+GYA,Aeropuerto Capitán de Av. Emilio Beltrán,Guayamerin,Guayaramerín,08,Beni,NORTE,-10.820,-65.346,true,true
+BYC,Aeropuerto de Yacuiba,Yacuiba,Yacuiba,06,Tarija,FRONTERA,-21.961,-63.652,true,false
+PSZ,Aeropuerto Capitán Av. Salvador Ogaya G.,,Puerto Suárez,07,Santa Cruz,FRONTERA,-18.966,-57.797,false,true
