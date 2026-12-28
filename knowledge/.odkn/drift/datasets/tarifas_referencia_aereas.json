@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-28T03:51:46Z",
+  "checked_at": "2026-12-28T21:51:54Z",
   "concept_id": "datasets/tarifas_referencia_aereas",
   "distributions": [
     {
       "observed_profile": {
         "byte_size": 2909,
-        "profiled_at": "2026-12-28T03:51:46Z",
+        "profiled_at": "2026-12-28T21:51:54Z",
         "row_count": 44
       },
       "target_ref": "datasets/data/tarifas_referencia_aereas.csv",
