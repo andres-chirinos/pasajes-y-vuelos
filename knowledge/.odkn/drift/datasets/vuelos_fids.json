@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-29T05:16:11Z",
+  "checked_at": "2026-12-29T19:25:49Z",
   "concept_id": "datasets/vuelos_fids",
   "distributions": [
     {
       "observed_profile": {
-        "byte_size": 268677,
-        "profiled_at": "2026-12-29T05:16:11Z",
-        "row_count": 1015
+        "byte_size": 328148,
+        "profiled_at": "2026-12-29T19:25:49Z",
+        "row_count": 1235
       },
       "target_ref": "datasets/data/vuelos_fids.csv",
-      "target_sha256": "cf9f065348265566808a68c3e717af7e5873fc3b768b1d13912b158734d60f84"
+      "target_sha256": "48a5997674bcc1000dedae18a6c1de2f1a59bd03cf540ba84b912bf3bd8c1902"
     }
   ],
   "evidence_class": "observed_attestation",

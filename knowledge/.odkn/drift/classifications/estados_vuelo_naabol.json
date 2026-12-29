@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-29T05:16:11Z",
+  "checked_at": "2026-12-29T19:25:49Z",
   "concept_id": "classifications/estados_vuelo_naabol",
   "distributions": [
     {
       "observed_profile": {
         "byte_size": 1062,
-        "profiled_at": "2026-12-29T05:16:11Z",
+        "profiled_at": "2026-12-29T19:25:49Z",
         "row_count": 11
       },
       "target_ref": "classifications/data/estados_vuelo_naabol.csv",

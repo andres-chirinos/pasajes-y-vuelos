@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-29T05:16:11Z",
+  "checked_at": "2026-12-29T19:25:49Z",
   "concept_id": "classifications/categorias_cabina",
   "distributions": [
     {
       "observed_profile": {
         "byte_size": 802,
-        "profiled_at": "2026-12-29T05:16:11Z",
+        "profiled_at": "2026-12-29T19:25:49Z",
         "row_count": 6
       },
       "target_ref": "classifications/data/categorias_cabina.csv",

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-12-29T05:16:10Z",
+  "generated_at_utc": "2026-12-29T19:25:48Z",
   "provenance": {
     "fids": {
       "source_mode": "live_merged_existing",
@@ -8,16 +8,16 @@
         {
           "kind": "existing_processed_csv",
           "path": "data/processed/vuelos_fids.csv",
-          "rows": 735
+          "rows": 1015
         },
         {
           "kind": "live_naabol",
           "endpoint": "https://fids.naabol.gob.bo/Fids/itin/vuelos",
-          "rows": 280
+          "rows": 269
         }
       ],
-      "raw_rows_before_dedup": 1015,
-      "dedup_removed_rows": 0
+      "raw_rows_before_dedup": 1284,
+      "dedup_removed_rows": 49
     },
     "pasajes": {
       "source_mode": "live_merged_existing",
@@ -25,41 +25,41 @@
         {
           "kind": "existing_processed_csv",
           "path": "data/processed/vuelos_pasajes.csv",
-          "rows": 1038
+          "rows": 1262
         },
         {
           "kind": "live_todopasaje",
           "endpoint": "https://tsag.transclicksolutions.com/",
           "days": 3,
-          "rows": 493
+          "rows": 368
         }
       ],
-      "raw_rows_before_dedup": 1531,
-      "dedup_removed_rows": 269
+      "raw_rows_before_dedup": 1630,
+      "dedup_removed_rows": 265
     }
   },
   "datasets": {
     "vuelos_fids": {
-      "input_rows": 1015,
-      "mapped_rows": 235,
-      "quarantined_rows": 780,
+      "input_rows": 1235,
+      "mapped_rows": 256,
+      "quarantined_rows": 979,
       "zero_silent_drops_verified": true,
       "quarantine_reasons": {
-        "destino_internacional": 53,
+        "destino_internacional": 57,
         "dummy_operacion": 17,
-        "ruta_multitramo": 54,
-        "ruta_vacia": 656
+        "ruta_multitramo": 64,
+        "ruta_vacia": 841
       },
       "repairs": {
-        "whitespace_trimmed_cells": 220,
-        "observacion_ingles_depadded_rows": 158,
-        "aeropuerto_aliases_normalized": 1015,
-        "aerolineas_normalized": 36
+        "whitespace_trimmed_cells": 109,
+        "observacion_ingles_depadded_rows": 82,
+        "aeropuerto_aliases_normalized": 1284,
+        "aerolineas_normalized": 49
       }
     },
     "vuelos_pasajes": {
-      "input_rows": 1262,
-      "mapped_rows": 1262,
+      "input_rows": 1365,
+      "mapped_rows": 1365,
       "quarantined_rows": 0,
       "zero_silent_drops_verified": true,
       "quarantine_reasons": {},
@@ -68,39 +68,39 @@
         "categoria_semicama_normalized": 2,
         "es_escala_backfilled_rows": 0,
         "precio_nan_coerced_rows": 0,
-        "sin_tarifa_publicada_rows": 202,
+        "sin_tarifa_publicada_rows": 203,
         "precio_minimo_mayor_que_precio_flagged": 4
       }
     }
   },
   "totals": {
-    "input_rows": 2277,
-    "mapped_rows": 1497,
-    "quarantined_rows": 780,
+    "input_rows": 2600,
+    "mapped_rows": 1621,
+    "quarantined_rows": 979,
     "zero_silent_drops_verified": true
   },
   "files": {
     "vuelos_fids.csv": {
-      "sha256": "cf9f065348265566808a68c3e717af7e5873fc3b768b1d13912b158734d60f84",
-      "byte_size": 268677,
-      "row_count": 1015,
+      "sha256": "48a5997674bcc1000dedae18a6c1de2f1a59bd03cf540ba84b912bf3bd8c1902",
+      "byte_size": 328148,
+      "row_count": 1235,
       "encoding": "utf-8-nobom-lf"
     },
     "vuelos_fids.parquet": {
-      "sha256": "a9e95b6bb6533ceca7a3bd30896ef2d7f20a3c280bd4d9cc99e0b3614deec666",
-      "byte_size": 50260,
-      "row_count": 1015
+      "sha256": "2be5fb0c145babe78c8e30b98de2acbad1d93bde8eadcf97519f494cebd1269d",
+      "byte_size": 58173,
+      "row_count": 1235
     },
     "vuelos_pasajes.csv": {
-      "sha256": "923786440be7d2d9740a24e2300a4ce6df586327367d3fa9212a8b3619f11dff",
-      "byte_size": 292579,
-      "row_count": 1262,
+      "sha256": "bb2a99de4abc6e3fd435e19484de693654e8e5cbb82290b972fdc808884690f4",
+      "byte_size": 316186,
+      "row_count": 1365,
       "encoding": "utf-8-nobom-lf"
     },
     "vuelos_pasajes.parquet": {
-      "sha256": "a160e5a24b953ba9b89a7d695da295228363bdb2ee571c2300c8f6b2b09997ad",
-      "byte_size": 34880,
-      "row_count": 1262
+      "sha256": "9175234bfe506ade50d3dcc5a55787236aa441dd533107a35de046f8984f6a9a",
+      "byte_size": 36650,
+      "row_count": 1365
     }
   },
   "parquet_parity": {
