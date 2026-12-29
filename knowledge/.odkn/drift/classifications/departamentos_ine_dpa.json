@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-28T21:51:54Z",
+  "checked_at": "2026-12-29T05:16:11Z",
   "concept_id": "classifications/departamentos_ine_dpa",
   "distributions": [
     {
       "observed_profile": {
         "byte_size": 395,
-        "profiled_at": "2026-12-28T21:51:54Z",
+        "profiled_at": "2026-12-29T05:16:11Z",
         "row_count": 9
       },
       "target_ref": "classifications/data/departamentos_ine_dpa.csv",

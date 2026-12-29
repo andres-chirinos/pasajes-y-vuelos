@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-28T21:51:54Z",
+  "checked_at": "2026-12-29T05:16:11Z",
   "concept_id": "classifications/nodos_transporte",
   "distributions": [
     {
       "observed_profile": {
         "byte_size": 1813,
-        "profiled_at": "2026-12-28T21:51:54Z",
+        "profiled_at": "2026-12-29T05:16:11Z",
         "row_count": 22
       },
       "target_ref": "classifications/data/nodos_transporte.csv",
