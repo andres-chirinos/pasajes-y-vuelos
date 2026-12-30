@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-29T19:25:49Z",
+  "checked_at": "2026-12-30T04:04:27Z",
   "concept_id": "classifications/corredores_transporte",
   "distributions": [
     {
       "observed_profile": {
         "byte_size": 695,
-        "profiled_at": "2026-12-29T19:25:49Z",
+        "profiled_at": "2026-12-30T04:04:27Z",
         "row_count": 4
       },
       "target_ref": "classifications/data/corredores_transporte.csv",
