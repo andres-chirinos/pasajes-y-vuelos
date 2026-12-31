@@ -43,7 +43,7 @@ x-odkn:
     - media_type: "text/csv"
       format: "csv"
       path: "/datasets/data/vuelos_fids.csv"
-      sha256: "efb75d062e88d3efeb9f2133ed25c5868ce997d208ab025b28699430a94e71cf"
+      sha256: "914723ae0712d65936d56b7dcffaef02083ed640e03ceae0170df71e1991dbda"
   lineage:
     - relation: "prov:used"
       path: "/classifications/nodos_transporte.md"
