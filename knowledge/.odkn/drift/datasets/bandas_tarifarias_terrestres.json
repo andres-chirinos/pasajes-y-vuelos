@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-31T19:18:25Z",
+  "checked_at": "2027-01-01T04:33:39Z",
   "concept_id": "datasets/bandas_tarifarias_terrestres",
   "distributions": [
     {
       "observed_profile": {
         "byte_size": 2099,
-        "profiled_at": "2026-12-31T19:18:25Z",
+        "profiled_at": "2027-01-01T04:33:39Z",
         "row_count": 30
       },
       "target_ref": "datasets/data/bandas_tarifarias_terrestres.csv",
