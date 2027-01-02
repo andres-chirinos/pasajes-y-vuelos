@@ -1,19 +1,19 @@
 {
-  "checked_at": "2027-01-02T04:01:46Z",
+  "checked_at": "2027-01-02T17:45:14Z",
   "concept_id": "datasets/vuelos_pasajes",
   "distributions": [
     {
       "observed_profile": {
-        "byte_size": 469662,
+        "byte_size": 518244,
         "observed_temporal": {
-          "end": "2027-01-03",
+          "end": "2027-01-04",
           "start": "2026-12-26"
         },
-        "profiled_at": "2027-01-02T04:01:46Z",
-        "row_count": 2026
+        "profiled_at": "2027-01-02T17:45:14Z",
+        "row_count": 2238
       },
       "target_ref": "datasets/data/vuelos_pasajes.csv",
-      "target_sha256": "c7bd4184914eed9b509ac3ab24112be5e174951c28953f3661c5ef3c94fe0b99"
+      "target_sha256": "a08564ce0c490d80694ad24480367b905b5dadf2ac268a7c8e55711ebfd90894"
     }
   ],
   "evidence_class": "observed_attestation",

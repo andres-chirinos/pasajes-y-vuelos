@@ -1,11 +1,11 @@
 {
-  "checked_at": "2027-01-02T04:01:46Z",
+  "checked_at": "2027-01-02T17:45:14Z",
   "concept_id": "classifications/modos_transporte",
   "distributions": [
     {
       "observed_profile": {
         "byte_size": 309,
-        "profiled_at": "2027-01-02T04:01:46Z",
+        "profiled_at": "2027-01-02T17:45:14Z",
         "row_count": 2
       },
       "target_ref": "classifications/data/modos_transporte.csv",

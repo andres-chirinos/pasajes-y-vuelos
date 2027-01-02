@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-02T04:01:46Z",
+  "checked_at": "2027-01-02T17:45:14Z",
   "concept_id": "crosswalks/toponimos_transporte_a_ine_dpa",
   "distributions": [
     {
@@ -13,7 +13,7 @@
             "status": "pass"
           }
         ],
-        "profiled_at": "2027-01-02T04:01:46Z",
+        "profiled_at": "2027-01-02T17:45:14Z",
         "row_count": 157
       },
       "target_ref": "crosswalks/data/toponimos_transporte_a_ine_dpa.csv",

@@ -29,7 +29,7 @@ x-odkn:
     spatial_bbox: [-69.64, -22.9, -57.45, -9.67]
     temporal:
       start: "2026-12-26"
-      end: "2027-01-01"
+      end: "2027-01-02"
       accrual_periodicity: "PT12H"
   metadata:
     - standard: "datapackage/2.0"
@@ -43,7 +43,7 @@ x-odkn:
     - media_type: "text/csv"
       format: "csv"
       path: "/datasets/data/vuelos_fids.csv"
-      sha256: "ac6666a3b9592eafb39d1248574026a03bfcf3e5c77e0f54f1bcda87e41ebe2b"
+      sha256: "92ddd064eb68f5924ae4f3e57295831caedd79151c85ffc7010c5ea5fed43fea"
   lineage:
     - relation: "prov:used"
       path: "/classifications/nodos_transporte.md"
